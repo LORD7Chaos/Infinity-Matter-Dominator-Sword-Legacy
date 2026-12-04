@@ -1,7 +1,7 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "waa:items/null"
+    "layer0": "waa:items/transparent_item_placeholder"
   },
   "display": {
     "thirdperson_righthand": {

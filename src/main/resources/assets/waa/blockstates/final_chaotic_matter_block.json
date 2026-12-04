@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "normal": {
+      "model": "waa:final_chaotic_matter_block"
+    },
+    "inventory": {
+      "model": "waa:final_chaotic_matter_block"
+    }
+  }
+}

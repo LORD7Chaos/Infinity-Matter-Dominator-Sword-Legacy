@@ -20,6 +20,7 @@ public final class Net {
   CHANNEL = NetworkRegistry.INSTANCE.newSimpleChannel(Reference.MOD_ID);
   CHANNEL.registerMessage(Handler.class, KeyMessage.class, 0, Side.SERVER);
   CHANNEL.registerMessage(ShovelModeHandler.class, ShovelModeMessage.class, 1, Side.SERVER);
+  CHANNEL.registerMessage(RedLightningHandler.class, RedLightningMessage.class, 2, Side.CLIENT);
  }
 
  public static class KeyMessage implements IMessage {
@@ -58,4 +59,41 @@ public final class Net {
    return null;
   }
  }
+ public static class RedLightningMessage implements IMessage {
+  public double sx, sy, sz, tx, ty, tz;
+  public long seed;
+
+  public RedLightningMessage() {}
+
+  public RedLightningMessage(double sx, double sy, double sz, double tx, double ty, double tz, long seed) {
+   this.sx = sx; this.sy = sy; this.sz = sz;
+   this.tx = tx; this.ty = ty; this.tz = tz;
+   this.seed = seed;
+  }
+
+  @Override public void fromBytes(ByteBuf buf) {
+   sx = buf.readDouble(); sy = buf.readDouble(); sz = buf.readDouble();
+   tx = buf.readDouble(); ty = buf.readDouble(); tz = buf.readDouble();
+   seed = buf.readLong();
+  }
+
+  @Override public void toBytes(ByteBuf buf) {
+   buf.writeDouble(sx); buf.writeDouble(sy); buf.writeDouble(sz);
+   buf.writeDouble(tx); buf.writeDouble(ty); buf.writeDouble(tz);
+   buf.writeLong(seed);
+  }
+ }
+
+ public static class RedLightningHandler implements IMessageHandler<RedLightningMessage, IMessage> {
+  @Override public IMessage onMessage(final RedLightningMessage msg, MessageContext ctx) {
+   net.minecraftforge.fml.common.FMLCommonHandler.instance().getWorldThread(ctx.netHandler).addScheduledTask(new Runnable() {
+    @Override public void run() {
+     com.lord.waa.client.FinalChaoticRedLightningRenderer.add(msg.sx, msg.sy, msg.sz,
+         msg.tx, msg.ty, msg.tz, msg.seed);
+    }
+   });
+   return null;
+  }
+ }
+
 }

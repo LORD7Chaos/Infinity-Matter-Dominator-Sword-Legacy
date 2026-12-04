@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "waa:items/infinitymatterdebri"
+    "layer0": "waa:items/infinity_matter_debris"
   }
 }

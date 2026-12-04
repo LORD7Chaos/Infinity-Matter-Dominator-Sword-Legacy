@@ -1,6 +1,7 @@
 package com.lord.waa.item;
 
 import com.google.common.collect.Multimap;
+import com.google.common.collect.HashMultimap;
 import com.lord.waa.Reference;
 import com.lord.waa.logic.ItemHooks;
 import com.lord.waa.registry.ModTabs;
@@ -16,6 +17,7 @@ import net.minecraft.inventory.EntityEquipmentSlot;
 import net.minecraft.item.EnumRarity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.EnumActionResult;
 import net.minecraft.util.EnumHand;
@@ -33,6 +35,8 @@ public class WaaItem extends Item {
   setMaxStackSize(spec.stack);
   if (spec.tab >= 0) setCreativeTab(ModTabs.TABS[spec.tab]);
  }
+ private static final String CHAOTIC_ATTACK_SPEED_TAG = "WaaChaoticAttackSpeed";
+ private static final String CHAOTIC_WAS_SELECTED_TAG = "WaaChaoticWasSelected";
  public String id() { return spec.id; }
  @Override public EnumRarity getRarity(ItemStack stack) { return rarity; }
  @Override public boolean hasEffect(ItemStack stack) { return spec.glint || super.hasEffect(stack); }
@@ -45,6 +49,20 @@ public class WaaItem extends Item {
    if (spec.speed != 0) map.put(SharedMonsterAttributes.ATTACK_SPEED.getName(), new AttributeModifier(ATTACK_SPEED_MODIFIER, "Weapon modifier", spec.speed, 0));
   }
   return map;
+ }
+ @Override
+ public Multimap<String, AttributeModifier> getAttributeModifiers(EntityEquipmentSlot slot, ItemStack stack) {
+  Multimap<String, AttributeModifier> map = super.getAttributeModifiers(slot, stack);
+  if (!"final_chaotic_matter_sword".equals(spec.id) || slot != EntityEquipmentSlot.MAINHAND) return map;
+  Multimap<String, AttributeModifier> modifiers = HashMultimap.create(map);
+  modifiers.removeAll(SharedMonsterAttributes.ATTACK_SPEED.getName());
+  int speed = 1;
+  if (stack.hasTagCompound() && stack.getTagCompound().hasKey(CHAOTIC_ATTACK_SPEED_TAG, 3)) {
+   speed = Math.max(1, Math.min(100, stack.getTagCompound().getInteger(CHAOTIC_ATTACK_SPEED_TAG)));
+  }
+  modifiers.put(SharedMonsterAttributes.ATTACK_SPEED.getName(),
+      new AttributeModifier(ATTACK_SPEED_MODIFIER, "Weapon modifier", speed - 4.0D, 0));
+  return modifiers;
  }
  @Override public float getDestroySpeed(ItemStack stack, IBlockState state) { return spec.tool ? 128000.0F : super.getDestroySpeed(stack, state); }
  @Override public boolean canHarvestBlock(IBlockState state) { return spec.tool || super.canHarvestBlock(state); }
@@ -67,6 +85,24 @@ public class WaaItem extends Item {
  @Override
  public void onUpdate(ItemStack stack, World world, Entity entity, int slot, boolean selected) {
   super.onUpdate(stack, world, entity, slot, selected);
+  if (!world.isRemote && entity instanceof EntityPlayer && "final_chaotic_matter_sword".equals(spec.id)) {
+   NBTTagCompound tag = stack.getTagCompound();
+   if (tag == null) {
+    tag = new NBTTagCompound();
+    stack.setTagCompound(tag);
+   }
+   if (selected) {
+    if (!tag.getBoolean(CHAOTIC_WAS_SELECTED_TAG)) {
+     tag.setInteger(CHAOTIC_ATTACK_SPEED_TAG, 1 + world.rand.nextInt(100));
+     tag.setBoolean(CHAOTIC_WAS_SELECTED_TAG, true);
+    }
+   } else {
+    if (tag.getBoolean(CHAOTIC_WAS_SELECTED_TAG)) tag.setBoolean(CHAOTIC_WAS_SELECTED_TAG, false);
+    if (!tag.hasKey(CHAOTIC_ATTACK_SPEED_TAG, 3)) {
+     tag.setInteger(CHAOTIC_ATTACK_SPEED_TAG, 1 + world.rand.nextInt(100));
+    }
+   }
+  }
   if (!world.isRemote && entity instanceof EntityLivingBase) ItemHooks.tick(spec.id, stack, world, (EntityLivingBase) entity, selected);
  }
  @Override

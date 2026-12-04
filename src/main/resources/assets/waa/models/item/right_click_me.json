@@ -1,6 +1,6 @@
 {
   "parent": "item/handheld",
   "textures": {
-    "layer0": "waa:items/unnamed"
+    "layer0": "waa:items/infinity_matter_dominator_sword"
   }
 }

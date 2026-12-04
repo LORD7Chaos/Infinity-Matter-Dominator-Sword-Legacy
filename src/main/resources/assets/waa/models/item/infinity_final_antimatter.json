@@ -1,7 +1,7 @@
 {
   "parent": "waa:custom/infinity_final_antimatter",
   "textures": {
-    "1": "waa:blocks/finmsb",
-    "particle": "waa:items/finm"
+    "1": "waa:blocks/black_pixel",
+    "particle": "waa:items/black_pixel"
   }
 }

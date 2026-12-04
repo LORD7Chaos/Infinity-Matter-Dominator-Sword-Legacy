@@ -1,12 +1,12 @@
 {
   "parent": "block/cube",
   "textures": {
-    "down": "waa:blocks/finmchb",
-    "up": "waa:blocks/finmchb",
-    "north": "waa:blocks/finmchb",
-    "east": "waa:blocks/finmchb",
-    "south": "waa:blocks/finmchb",
-    "west": "waa:blocks/finmchb",
-    "particle": "waa:blocks/finmchb"
+    "down": "waa:blocks/final_matter_chunk_block_surface",
+    "up": "waa:blocks/final_matter_chunk_block_surface",
+    "north": "waa:blocks/final_matter_chunk_block_surface",
+    "east": "waa:blocks/final_matter_chunk_block_surface",
+    "south": "waa:blocks/final_matter_chunk_block_surface",
+    "west": "waa:blocks/final_matter_chunk_block_surface",
+    "particle": "waa:blocks/final_matter_chunk_block_surface"
   }
 }

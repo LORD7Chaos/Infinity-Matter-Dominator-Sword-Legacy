@@ -1,8 +1,8 @@
 {
   "parent": "waa:custom/the_obliterator",
   "textures": {
-    "0": "waa:blocks/finmsb",
-    "1": "waa:blocks/layers/a",
-    "particle": "waa:items/finm"
+    "0": "waa:blocks/black_pixel",
+    "1": "waa:blocks/layers/red_crystal_facet",
+    "particle": "waa:items/black_pixel"
   }
 }

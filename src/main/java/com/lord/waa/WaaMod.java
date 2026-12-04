@@ -7,6 +7,7 @@ import com.lord.waa.compat.ProjectECompat;
 import com.lord.waa.compat.BigVoucherEmcCompat;
 import com.lord.waa.config.WaaConfig;
 import com.lord.waa.entity.EntityWaaArrow;
+import com.lord.waa.entity.EntityChaoticDragon;
 import com.lord.waa.network.Net;
 import com.lord.waa.registry.ModBlocks;
 import com.lord.waa.registry.ModItems;
@@ -33,6 +34,7 @@ public class WaaMod {
   ModItems.create();
   Net.init();
   EntityRegistry.registerModEntity(new ResourceLocation(Reference.MOD_ID, "projectile"), EntityWaaArrow.class, "waa_projectile", 0, this, 128, 1, true);
+  EntityRegistry.registerModEntity(new ResourceLocation(Reference.MOD_ID, "chaotic_dragon"), EntityChaoticDragon.class, "chaotic_dragon", 1, this, 256, 1, true);
   if (event.getSide() == Side.CLIENT) ClientSetup.registerKeys();
  }
 

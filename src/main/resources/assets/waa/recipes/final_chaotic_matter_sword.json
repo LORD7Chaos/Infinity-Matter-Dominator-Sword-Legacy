@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CFC",
+    "FSF",
+    "CFC"
+  ],
+  "key": {
+    "F": {
+      "item": "waa:final_matter_block"
+    },
+    "C": {
+      "item": "waa:final_chaotic_matter_block"
+    },
+    "S": {
+      "item": "waa:extendedchaoticsword"
+    }
+  },
+  "result": {
+    "item": "waa:final_chaotic_matter_sword",
+    "count": 1
+  }
+}

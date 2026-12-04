@@ -1,12 +1,12 @@
 {
   "parent": "block/cube",
   "textures": {
-    "down": "waa:blocks/finmsb",
-    "up": "waa:blocks/finmsb",
-    "north": "waa:blocks/finmsb",
-    "east": "waa:blocks/finmsb",
-    "south": "waa:blocks/finmsb",
-    "west": "waa:blocks/finmsb",
-    "particle": "waa:blocks/finmsb"
+    "down": "waa:blocks/black_pixel",
+    "up": "waa:blocks/black_pixel",
+    "north": "waa:blocks/black_pixel",
+    "east": "waa:blocks/black_pixel",
+    "south": "waa:blocks/black_pixel",
+    "west": "waa:blocks/black_pixel",
+    "particle": "waa:blocks/black_pixel"
   }
 }

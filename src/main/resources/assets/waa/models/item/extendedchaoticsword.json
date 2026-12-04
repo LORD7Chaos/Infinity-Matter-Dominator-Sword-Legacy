@@ -1,6 +1,6 @@
 {
   "parent": "item/handheld",
   "textures": {
-    "layer0": "waa:items/waa_sword"
+    "layer0": "waa:items/chaotic_sword"
   }
 }

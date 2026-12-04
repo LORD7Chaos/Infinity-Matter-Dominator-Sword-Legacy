@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "waa:items/darknesscrystal"
+    "layer0": "waa:items/darkness_crystal"
   }
 }

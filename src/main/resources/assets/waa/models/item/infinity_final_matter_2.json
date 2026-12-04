@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "waa:items/finm"
+    "layer0": "waa:items/black_pixel"
   }
 }

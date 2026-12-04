@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "waa:items/infinitymatterdivinesword"
+    "layer0": "waa:items/infinity_matter_divine_sword"
   }
 }

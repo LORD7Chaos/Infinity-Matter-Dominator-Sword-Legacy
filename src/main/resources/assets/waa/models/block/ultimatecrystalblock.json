@@ -1,12 +1,12 @@
 {
   "parent": "block/cube",
   "textures": {
-    "down": "waa:blocks/ultimatecrystalblock",
-    "up": "waa:blocks/ultimatecrystalblock",
-    "north": "waa:blocks/ultimatecrystalblock",
-    "east": "waa:blocks/ultimatecrystalblock",
-    "south": "waa:blocks/ultimatecrystalblock",
-    "west": "waa:blocks/ultimatecrystalblock",
-    "particle": "waa:blocks/ultimatecrystalblock"
+    "down": "waa:blocks/ultimate_crystal_block",
+    "up": "waa:blocks/ultimate_crystal_block",
+    "north": "waa:blocks/ultimate_crystal_block",
+    "east": "waa:blocks/ultimate_crystal_block",
+    "south": "waa:blocks/ultimate_crystal_block",
+    "west": "waa:blocks/ultimate_crystal_block",
+    "particle": "waa:blocks/ultimate_crystal_block"
   }
 }

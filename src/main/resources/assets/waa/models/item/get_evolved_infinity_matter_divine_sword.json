@@ -1,6 +1,6 @@
 {
   "parent": "item/handheld",
   "textures": {
-    "layer0": "waa:items/evolvedinfinitymatterdivinesword"
+    "layer0": "waa:items/evolved_infinity_matter_divine_sword"
   }
 }

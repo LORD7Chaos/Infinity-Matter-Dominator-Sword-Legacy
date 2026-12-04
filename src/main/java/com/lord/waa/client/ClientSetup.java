@@ -2,6 +2,7 @@ package com.lord.waa.client;
 
 import com.lord.waa.Reference;
 import com.lord.waa.entity.EntityWaaArrow;
+import com.lord.waa.entity.EntityChaoticDragon;
 import com.lord.waa.logic.KeyActions;
 import com.lord.waa.network.Net;
 import net.minecraft.client.Minecraft;
@@ -76,8 +77,47 @@ public final class ClientSetup {
   if (lines == null || lines.isEmpty()) return;
   for (int i = 0; i < lines.size(); i++) lines.set(i, fixEnchantLevels(lines.get(i)));
 
-  if (event.getItemStack().isEmpty() ||
-      event.getItemStack().getItem() != ModItems.get("charged_i_m_dominator")) return;
+  if (event.getItemStack().isEmpty()) return;
+  if (event.getItemStack().getItem() == ModItems.get("final_chaotic_matter_sword")) {
+   String title = net.minecraft.client.resources.I18n.format("item.waa.final_chaotic_matter_sword.name");
+   lines.set(0, TextFormatting.DARK_RED + TextFormatting.getTextWithoutFormattingCodes(title));
+   String damage = net.minecraft.client.resources.I18n.format("attribute.name.generic.attackDamage");
+   String speed = net.minecraft.client.resources.I18n.format("attribute.name.generic.attackSpeed");
+   String mainHand = net.minecraft.client.resources.I18n.format("item.modifiers.mainhand");
+   for (int i = lines.size() - 1; i > 0; i--) {
+    String plain = TextFormatting.getTextWithoutFormattingCodes(lines.get(i));
+    if (plain != null && (plain.contains(damage) || plain.contains(speed))) lines.remove(i);
+   }
+   int mainHandIndex = -1;
+   for (int i = 0; i < lines.size(); i++) {
+    String plain = TextFormatting.getTextWithoutFormattingCodes(lines.get(i));
+    if (plain != null && plain.trim().equals(mainHand.trim())) {
+     mainHandIndex = i;
+     break;
+    }
+   }
+   if (mainHandIndex < 0) {
+    lines.add("");
+    lines.add(TextFormatting.GRAY + mainHand);
+    mainHandIndex = lines.size() - 1;
+   }
+   int descriptionIndex = mainHandIndex;
+   if (mainHandIndex > 0 && lines.get(mainHandIndex - 1).isEmpty()) descriptionIndex--;
+   lines.add(descriptionIndex++, net.minecraft.client.resources.I18n.format("tooltip.waa.final_chaotic_matter_sword.flavor"));
+   lines.add(descriptionIndex++, net.minecraft.client.resources.I18n.format("tooltip.waa.final_chaotic_matter_sword.damage_info"));
+   lines.add(descriptionIndex++, net.minecraft.client.resources.I18n.format("tooltip.waa.final_chaotic_matter_sword.speed_info"));
+   if (descriptionIndex == mainHandIndex + 3) lines.add(descriptionIndex, "");
+   for (int i = 0; i < lines.size(); i++) {
+    String plain = TextFormatting.getTextWithoutFormattingCodes(lines.get(i));
+    if (plain != null && plain.trim().equals(mainHand.trim())) {
+     lines.add(i + 1, net.minecraft.client.resources.I18n.format("tooltip.waa.final_chaotic_matter_sword.speed"));
+     lines.add(i + 2, net.minecraft.client.resources.I18n.format("tooltip.waa.final_chaotic_matter_sword.damage"));
+     break;
+    }
+   }
+   return;
+  }
+  if (event.getItemStack().getItem() != ModItems.get("charged_i_m_dominator")) return;
 
   String title = net.minecraft.client.resources.I18n.format("item.waa.charged_i_m_dominator.name");
   lines.set(0, rainbow(title));
@@ -96,6 +136,8 @@ public final class ClientSetup {
 
  private static final ChargedSwordRenderer CHARGED_RENDERER = new ChargedSwordRenderer(false);
  private static final ChargedSwordRenderer INGOT_RENDERER = new ChargedSwordRenderer(true);
+ private static final FinalChaoticIngotRenderer FINAL_CHAOTIC_INGOT_RENDERER = new FinalChaoticIngotRenderer();
+ private static final FinalChaoticBlockRenderer FINAL_CHAOTIC_BLOCK_RENDERER = new FinalChaoticBlockRenderer();
 
  @SubscribeEvent
  public static void models(ModelRegistryEvent e) {
@@ -103,12 +145,19 @@ public final class ClientSetup {
   if (chargedSword != null) chargedSword.setTileEntityItemStackRenderer(CHARGED_RENDERER);
   Item chaoticIngot = ModItems.get("chaotic_ingot");
   if (chaoticIngot != null) chaoticIngot.setTileEntityItemStackRenderer(INGOT_RENDERER);
+  Item finalChaoticIngot = ModItems.get("final_chaotic_matter_ingot");
+  if (finalChaoticIngot != null) finalChaoticIngot.setTileEntityItemStackRenderer(FINAL_CHAOTIC_INGOT_RENDERER);
+  Item finalChaoticBlock = Item.getItemFromBlock(ModBlocks.get("final_chaotic_matter_block"));
+  if (finalChaoticBlock != null) finalChaoticBlock.setTileEntityItemStackRenderer(FINAL_CHAOTIC_BLOCK_RENDERER);
   for (Item i : ModItems.all().values()) ModelLoader.setCustomModelResourceLocation(i, 0, new ModelResourceLocation(i.getRegistryName(), "inventory"));
   for (net.minecraft.block.Block b : ModBlocks.all().values()) {
    if (b.getRegistryName().getPath().endsWith("_crop")) continue;
    Item i = Item.getItemFromBlock(b);
    if (i != null) ModelLoader.setCustomModelResourceLocation(i, 0, new ModelResourceLocation(b.getRegistryName(), "inventory"));
   }
+  RenderingRegistry.registerEntityRenderingHandler(EntityChaoticDragon.class, new IRenderFactory<EntityChaoticDragon>() {
+   @Override public Render<? super EntityChaoticDragon> createRenderFor(RenderManager manager) { return new RenderChaoticDragon(manager); }
+  });
   RenderingRegistry.registerEntityRenderingHandler(EntityWaaArrow.class, new IRenderFactory<EntityWaaArrow>() {
    @Override public Render<? super EntityWaaArrow> createRenderFor(RenderManager manager) { return new RenderWaaArrow(manager); }
   });
@@ -118,6 +167,16 @@ public final class ClientSetup {
  public static void onModelBake(ModelBakeEvent event) {
   wrapGuiModel(event, "charged_i_m_dominator", CHARGED_RENDERER);
   wrapGuiModel(event, "chaotic_ingot", INGOT_RENDERER);
+  ModelResourceLocation finalIngotLocation = new ModelResourceLocation(new ResourceLocation("waa", "final_chaotic_matter_ingot"), "inventory");
+  IBakedModel finalIngotModel = event.getModelRegistry().getObject(finalIngotLocation);
+  if (finalIngotModel != null && !(finalIngotModel instanceof FinalChaoticIngotBakedModel)) {
+   event.getModelRegistry().putObject(finalIngotLocation, new FinalChaoticIngotBakedModel(finalIngotModel, FINAL_CHAOTIC_INGOT_RENDERER));
+  }
+  ModelResourceLocation finalBlockLocation = new ModelResourceLocation(new ResourceLocation("waa", "final_chaotic_matter_block"), "inventory");
+  IBakedModel finalBlockModel = event.getModelRegistry().getObject(finalBlockLocation);
+  if (finalBlockModel != null && !(finalBlockModel instanceof FinalChaoticBlockBakedModel)) {
+   event.getModelRegistry().putObject(finalBlockLocation, new FinalChaoticBlockBakedModel(finalBlockModel));
+  }
  }
 
  private static void wrapGuiModel(ModelBakeEvent event, String itemId, ChargedSwordRenderer renderer) {

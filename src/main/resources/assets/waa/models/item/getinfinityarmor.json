@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "waa:items/chaos_body"
+    "layer0": "waa:items/chaos_chestplate"
   }
 }

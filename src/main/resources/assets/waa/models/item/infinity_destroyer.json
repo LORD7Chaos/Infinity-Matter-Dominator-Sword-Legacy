@@ -1,7 +1,7 @@
 {
   "parent": "waa:custom/infinity_destroyer",
   "textures": {
-    "0": "waa:blocks/finmsb",
-    "particle": "waa:items/finm"
+    "0": "waa:blocks/black_pixel",
+    "particle": "waa:items/black_pixel"
   }
 }

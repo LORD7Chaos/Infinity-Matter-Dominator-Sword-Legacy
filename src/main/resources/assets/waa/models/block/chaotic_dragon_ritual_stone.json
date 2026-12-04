@@ -1,0 +1,6 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "waa:blocks/chaotic_dragon_ritual_stone_all"
+  }
+}

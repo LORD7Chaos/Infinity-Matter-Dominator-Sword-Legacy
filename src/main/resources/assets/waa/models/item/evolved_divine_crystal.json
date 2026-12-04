@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "waa:items/evolveddivinecrystal"
+    "layer0": "waa:items/evolved_divine_crystal"
   }
 }

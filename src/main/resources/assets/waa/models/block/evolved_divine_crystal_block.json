@@ -1,12 +1,12 @@
 {
   "parent": "block/cube",
   "textures": {
-    "down": "waa:blocks/evolveddivinecrystalblock",
-    "up": "waa:blocks/evolveddivinecrystalblock",
-    "north": "waa:blocks/evolveddivinecrystalblock",
-    "east": "waa:blocks/evolveddivinecrystalblock",
-    "south": "waa:blocks/evolveddivinecrystalblock",
-    "west": "waa:blocks/evolveddivinecrystalblock",
-    "particle": "waa:blocks/evolveddivinecrystalblock"
+    "down": "waa:blocks/evolved_divine_crystal_block",
+    "up": "waa:blocks/evolved_divine_crystal_block",
+    "north": "waa:blocks/evolved_divine_crystal_block",
+    "east": "waa:blocks/evolved_divine_crystal_block",
+    "south": "waa:blocks/evolved_divine_crystal_block",
+    "west": "waa:blocks/evolved_divine_crystal_block",
+    "particle": "waa:blocks/evolved_divine_crystal_block"
   }
 }

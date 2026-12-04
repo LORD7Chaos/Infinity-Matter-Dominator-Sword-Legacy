@@ -21,6 +21,7 @@ public final class ItemHooks {
    case "dominator_infinity": Procs.erc(w, p, stack); break;
    case "i_m_divine_evolved": Procs.evolvedDivineRC(w, p); break;
    case "extendedchaoticsword": Procs.ec(w, p); break;
+   case "final_chaotic_matter_sword": FinalChaoticRedLightning.cast(w, p, stack); break;
    case "dominator":
    case "the_sword_of_end":
    case "the_weapon_of_end_god":

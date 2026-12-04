@@ -1,12 +1,12 @@
 {
   "parent": "block/cube",
   "textures": {
-    "down": "waa:blocks/imo",
-    "up": "waa:blocks/imo",
-    "north": "waa:blocks/imo",
-    "east": "waa:blocks/imo",
-    "south": "waa:blocks/imo",
-    "west": "waa:blocks/imo",
-    "particle": "waa:blocks/imo"
+    "down": "waa:blocks/infinity_matter_ore_surface",
+    "up": "waa:blocks/infinity_matter_ore_surface",
+    "north": "waa:blocks/infinity_matter_ore_surface",
+    "east": "waa:blocks/infinity_matter_ore_surface",
+    "south": "waa:blocks/infinity_matter_ore_surface",
+    "west": "waa:blocks/infinity_matter_ore_surface",
+    "particle": "waa:blocks/infinity_matter_ore_surface"
   }
 }

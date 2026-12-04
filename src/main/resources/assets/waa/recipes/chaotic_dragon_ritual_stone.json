@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CBC",
+    "BDB",
+    "CBC"
+  ],
+  "key": {
+    "C": {
+      "item": "waa:chaotic_ingot"
+    },
+    "B": {
+      "item": "waa:triple_compressed_chaos_block"
+    },
+    "D": {
+      "item": "minecraft:dragon_egg"
+    }
+  },
+  "result": {
+    "item": "waa:chaotic_dragon_ritual_stone"
+  }
+}

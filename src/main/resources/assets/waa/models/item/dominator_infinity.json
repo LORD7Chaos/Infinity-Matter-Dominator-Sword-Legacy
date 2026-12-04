@@ -1,9 +1,9 @@
 {
   "parent": "waa:custom/geifudaedsi",
   "textures": {
-    "1": "waa:blocks/layers/aaaaaaaaa",
-    "2": "waa:blocks/layers/zzzzzz",
-    "3": "waa:blocks/layers/rainbow",
-    "particle": "waa:items/layers/a"
+    "1": "waa:blocks/layers/solid_black",
+    "2": "waa:blocks/layers/animated_grayscale_gradient",
+    "3": "waa:blocks/layers/animated_rainbow_gradient",
+    "particle": "waa:items/layers/dominator_sword_layer"
   }
 }
