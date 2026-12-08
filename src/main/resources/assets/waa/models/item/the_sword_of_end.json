@@ -1,0 +1,15 @@
+{
+  "parent": "waa:custom/the_sword_of_end",
+  "textures": {
+    "11": "waa:block/layers/animated_grayscale_gradient",
+    "3": "waa:block/layers/dark_metal_layer",
+    "4": "waa:block/layers/solid_red",
+    "5": "waa:block/layers/solid_orange",
+    "6": "waa:block/layers/solid_yellow",
+    "7": "waa:block/layers/solid_green",
+    "8": "waa:block/layers/solid_cyan",
+    "9": "waa:block/layers/solid_blue",
+    "10": "waa:block/layers/solid_magenta",
+    "particle": "waa:item/last_sword"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "waa:custom/evolved_infinity_final_ultimate_destruction_divine_antiatter",
+  "textures": {
+    "0": "waa:block/layers/animated_grayscale_gradient",
+    "1": "waa:block/layers/animated_rainbow_gradient",
+    "particle": "waa:item/layers/animated_rainbow_gradient"
+  }
+}

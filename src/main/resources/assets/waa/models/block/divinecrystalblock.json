@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "waa:block/divine_crystal_block",
+    "up": "waa:block/divine_crystal_block",
+    "north": "waa:block/divine_crystal_block",
+    "east": "waa:block/divine_crystal_block",
+    "south": "waa:block/divine_crystal_block",
+    "west": "waa:block/divine_crystal_block",
+    "particle": "waa:block/divine_crystal_block"
+  }
+}

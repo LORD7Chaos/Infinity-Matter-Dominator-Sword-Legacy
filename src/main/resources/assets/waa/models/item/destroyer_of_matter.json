@@ -1,0 +1,8 @@
+{
+  "parent": "waa:custom/destroyer_of_matter",
+  "textures": {
+    "0": "waa:block/layers/solid_black",
+    "1": "waa:block/layers/animated_grayscale_gradient",
+    "particle": "waa:item/layers/concentric_energy_ring_layer"
+  }
+}

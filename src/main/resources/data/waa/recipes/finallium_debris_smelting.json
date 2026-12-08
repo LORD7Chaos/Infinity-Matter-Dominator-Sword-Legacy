@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "waa:finallium_debris"
+  },
+  "result": "waa:finallium_scrap",
+  "experience": 2.0,
+  "cookingtime": 200
+}

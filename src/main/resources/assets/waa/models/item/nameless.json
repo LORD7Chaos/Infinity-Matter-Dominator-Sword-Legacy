@@ -1,0 +1,8 @@
+{
+  "parent": "waa:custom/nameless",
+  "textures": {
+    "3": "waa:block/black_pixel",
+    "5": "waa:block/layers/red_crystal_facet",
+    "particle": "waa:item/last_sword"
+  }
+}

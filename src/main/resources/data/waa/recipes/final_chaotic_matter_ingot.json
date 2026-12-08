@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "FFF",
+    "FCF",
+    "FFF"
+  ],
+  "key": {
+    "F": {
+      "item": "waa:final_matter"
+    },
+    "C": {
+      "item": "waa:chaotic_ingot"
+    }
+  },
+  "result": {
+    "item": "waa:final_chaotic_matter_ingot",
+    "count": 1
+  }
+}

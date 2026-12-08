@@ -1,0 +1,24 @@
+{
+  "replace": false,
+  "values": [
+    "waa:chaos_block",
+    "waa:compressed_chaos_block",
+    "waa:double_compressed_chaos_block",
+    "waa:triple_compressed_chaos_block",
+    "waa:chaotic_ingot_block",
+    "waa:final_chaotic_matter_block",
+    "waa:chaoschunkblock",
+    "waa:divinecrystalblock",
+    "waa:evolved_divine_crystal_block",
+    "waa:final_matter_block",
+    "waa:final_matter_chunk_block",
+    "waa:final_matter_singularity_block",
+    "waa:infinity_matter_ore",
+    "waa:infinitycrystalblock",
+    "waa:infinitymatterblock",
+    "waa:ultimatecrystalblock",
+    "waa:chaotic_dragon_ritual_stone",
+    "waa:finallium_debris",
+    "waa:finallium_block"
+  ]
+}

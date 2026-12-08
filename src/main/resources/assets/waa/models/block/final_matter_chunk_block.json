@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "waa:block/final_matter_chunk_block_surface",
+    "up": "waa:block/final_matter_chunk_block_surface",
+    "north": "waa:block/final_matter_chunk_block_surface",
+    "east": "waa:block/final_matter_chunk_block_surface",
+    "south": "waa:block/final_matter_chunk_block_surface",
+    "west": "waa:block/final_matter_chunk_block_surface",
+    "particle": "waa:block/final_matter_chunk_block_surface"
+  },
+  "render_type": "minecraft:cutout"
+}

@@ -1,0 +1,20 @@
+{
+  "type": "mysticalagriculture:reprocessor",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "mysticalagriculture"
+    },
+    {
+      "type": "mysticalagriculture:crop_enabled",
+      "crop": "waa:chaos"
+    }
+  ],
+  "input": {
+    "item": "waa:chaos_seeds"
+  },
+  "result": {
+    "count": 2,
+    "item": "waa:chaos_essence"
+  }
+}

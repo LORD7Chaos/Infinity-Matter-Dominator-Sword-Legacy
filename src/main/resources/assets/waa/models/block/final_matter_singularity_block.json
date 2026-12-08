@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "waa:block/black_pixel",
+    "up": "waa:block/black_pixel",
+    "north": "waa:block/black_pixel",
+    "east": "waa:block/black_pixel",
+    "south": "waa:block/black_pixel",
+    "west": "waa:block/black_pixel",
+    "particle": "waa:block/black_pixel"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "waa:custom/gimbs",
+  "textures": {
+    "0": "waa:block/layers/solid_black",
+    "1": "waa:block/layers/animated_grayscale_gradient",
+    "2": "waa:block/layers/animated_rainbow_gradient",
+    "particle": "waa:item/transparent_item_placeholder"
+  }
+}

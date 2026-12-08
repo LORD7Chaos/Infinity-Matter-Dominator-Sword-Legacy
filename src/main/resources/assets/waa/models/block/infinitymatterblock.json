@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "waa:block/infinity_matter_block",
+    "up": "waa:block/infinity_matter_block",
+    "north": "waa:block/infinity_matter_block",
+    "east": "waa:block/infinity_matter_block",
+    "south": "waa:block/infinity_matter_block",
+    "west": "waa:block/infinity_matter_block",
+    "particle": "waa:block/infinity_matter_block"
+  }
+}

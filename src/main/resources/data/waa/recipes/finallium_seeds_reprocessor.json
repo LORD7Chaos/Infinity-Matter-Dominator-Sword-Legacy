@@ -1,0 +1,20 @@
+{
+  "type": "mysticalagriculture:reprocessor",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "mysticalagriculture"
+    },
+    {
+      "type": "mysticalagriculture:crop_enabled",
+      "crop": "waa:finallium"
+    }
+  ],
+  "input": {
+    "item": "waa:finallium_seeds"
+  },
+  "result": {
+    "count": 2,
+    "item": "waa:finallium_essence"
+  }
+}

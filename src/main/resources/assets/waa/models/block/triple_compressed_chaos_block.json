@@ -1,0 +1,7 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "waa:block/triple_compressed_chaos_block",
+    "particle": "waa:block/triple_compressed_chaos_block"
+  }
+}

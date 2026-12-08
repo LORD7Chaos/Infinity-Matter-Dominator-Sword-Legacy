@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "waa:block/chaos_chunk_block",
+    "up": "waa:block/chaos_chunk_block",
+    "north": "waa:block/chaos_chunk_block",
+    "east": "waa:block/chaos_chunk_block",
+    "south": "waa:block/chaos_chunk_block",
+    "west": "waa:block/chaos_chunk_block",
+    "particle": "waa:block/chaos_chunk_block"
+  }
+}

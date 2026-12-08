@@ -1,0 +1,6 @@
+{
+  "parent": "item/handheld",
+  "textures": {
+    "layer0": "waa:item/infinity_matter_final_sword_red"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "block/cube_bottom_top",
+  "textures": {
+    "side": "waa:block/finallium_debris_side",
+    "top": "waa:block/finallium_debris_top",
+    "bottom": "waa:block/finallium_debris_top"
+  }
+}

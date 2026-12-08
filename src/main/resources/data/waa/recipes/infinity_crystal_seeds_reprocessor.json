@@ -1,0 +1,20 @@
+{
+  "type": "mysticalagriculture:reprocessor",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "mysticalagriculture"
+    },
+    {
+      "type": "mysticalagriculture:crop_enabled",
+      "crop": "waa:infinity_crystal"
+    }
+  ],
+  "input": {
+    "item": "waa:infinity_crystal_seeds"
+  },
+  "result": {
+    "count": 2,
+    "item": "waa:infinity_crystal_essence"
+  }
+}

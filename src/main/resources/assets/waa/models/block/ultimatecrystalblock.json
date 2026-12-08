@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "waa:block/ultimate_crystal_block",
+    "up": "waa:block/ultimate_crystal_block",
+    "north": "waa:block/ultimate_crystal_block",
+    "east": "waa:block/ultimate_crystal_block",
+    "south": "waa:block/ultimate_crystal_block",
+    "west": "waa:block/ultimate_crystal_block",
+    "particle": "waa:block/ultimate_crystal_block"
+  }
+}

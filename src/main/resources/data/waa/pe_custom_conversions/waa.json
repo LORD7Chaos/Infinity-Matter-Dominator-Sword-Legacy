@@ -1,0 +1,330 @@
+{
+  "comment": "Infinity Matter Dominator Sword: ProjectE integration (finallium EMC + Get-voucher <-> reward conversions)",
+  "values": {
+    "before": {
+      "waa:finallium_debris": 2048,
+      "waa:finallium_scrap": 2048,
+      "waa:finallium_ingot": 10240,
+      "waa:finallium_block": 92160
+    }
+  },
+  "groups": {
+    "waa_vouchers": {
+      "comment": "Each Get item equals the items it gives",
+      "conversions": [
+        {
+          "output": "waa:gcwi",
+          "count": 1,
+          "ingredients": {
+            "waa:chunibyo_weapon_infinity": 1
+          }
+        },
+        {
+          "output": "waa:chunibyo_weapon_infinity",
+          "count": 1,
+          "ingredients": {
+            "waa:gcwi": 1
+          }
+        },
+        {
+          "output": "waa:gimbs",
+          "count": 1,
+          "ingredients": {
+            "waa:dominator": 1
+          }
+        },
+        {
+          "output": "waa:dominator",
+          "count": 1,
+          "ingredients": {
+            "waa:gimbs": 1
+          }
+        },
+        {
+          "output": "waa:gtwoeg",
+          "count": 1,
+          "ingredients": {
+            "waa:the_weapon_of_end_god": 1
+          }
+        },
+        {
+          "output": "waa:the_weapon_of_end_god",
+          "count": 1,
+          "ingredients": {
+            "waa:gtwoeg": 1
+          }
+        },
+        {
+          "output": "waa:gtwoeig",
+          "count": 1,
+          "ingredients": {
+            "waa:the_weapon_of_end_infinity_god": 1,
+            "waa:destroyer_of_matter": 1
+          }
+        },
+        {
+          "output": "waa:the_weapon_of_end_infinity_god",
+          "count": 2,
+          "ingredients": {
+            "waa:gtwoeig": 1
+          }
+        },
+        {
+          "output": "waa:destroyer_of_matter",
+          "count": 2,
+          "ingredients": {
+            "waa:gtwoeig": 1
+          }
+        },
+        {
+          "output": "waa:gtwofe",
+          "count": 1,
+          "ingredients": {
+            "waa:the_weapon_of_end": 1
+          }
+        },
+        {
+          "output": "waa:the_weapon_of_end",
+          "count": 1,
+          "ingredients": {
+            "waa:gtwofe": 1
+          }
+        },
+        {
+          "output": "waa:geifudaedsi",
+          "count": 1,
+          "ingredients": {
+            "waa:dominator_infinity": 1
+          }
+        },
+        {
+          "output": "waa:dominator_infinity",
+          "count": 1,
+          "ingredients": {
+            "waa:geifudaedsi": 1
+          }
+        },
+        {
+          "output": "waa:get_annihilator",
+          "count": 1,
+          "ingredients": {
+            "waa:annihilator": 1
+          }
+        },
+        {
+          "output": "waa:annihilator",
+          "count": 1,
+          "ingredients": {
+            "waa:get_annihilator": 1
+          }
+        },
+        {
+          "output": "waa:get_chunibyo_rifle",
+          "count": 1,
+          "ingredients": {
+            "waa:chunibyo_rifle": 1
+          }
+        },
+        {
+          "output": "waa:chunibyo_rifle",
+          "count": 1,
+          "ingredients": {
+            "waa:get_chunibyo_rifle": 1
+          }
+        },
+        {
+          "output": "waa:get_chunibyo_weapon",
+          "count": 1,
+          "ingredients": {
+            "waa:chunibyo_weapon": 1
+          }
+        },
+        {
+          "output": "waa:chunibyo_weapon",
+          "count": 1,
+          "ingredients": {
+            "waa:get_chunibyo_weapon": 1
+          }
+        },
+        {
+          "output": "waa:get_the_sword_of_end",
+          "count": 1,
+          "ingredients": {
+            "waa:the_sword_of_end": 1
+          }
+        },
+        {
+          "output": "waa:the_sword_of_end",
+          "count": 1,
+          "ingredients": {
+            "waa:get_the_sword_of_end": 1
+          }
+        },
+        {
+          "output": "waa:get_evolved_infinity_matter_divine_sword",
+          "count": 1,
+          "ingredients": {
+            "waa:i_m_divine_evolved": 1
+          }
+        },
+        {
+          "output": "waa:i_m_divine_evolved",
+          "count": 1,
+          "ingredients": {
+            "waa:get_evolved_infinity_matter_divine_sword": 1
+          }
+        },
+        {
+          "output": "waa:get_im_ultimate",
+          "count": 1,
+          "ingredients": {
+            "waa:i_m_ultimate": 1
+          }
+        },
+        {
+          "output": "waa:i_m_ultimate",
+          "count": 1,
+          "ingredients": {
+            "waa:get_im_ultimate": 1
+          }
+        },
+        {
+          "output": "waa:get_i_mdestruction",
+          "count": 1,
+          "ingredients": {
+            "waa:i_m_destruction": 1
+          }
+        },
+        {
+          "output": "waa:i_m_destruction",
+          "count": 1,
+          "ingredients": {
+            "waa:get_i_mdestruction": 1
+          }
+        },
+        {
+          "output": "waa:get_infinity_matter_final_sword",
+          "count": 1,
+          "ingredients": {
+            "waa:i_m_final": 1
+          }
+        },
+        {
+          "output": "waa:i_m_final",
+          "count": 1,
+          "ingredients": {
+            "waa:get_infinity_matter_final_sword": 1
+          }
+        },
+        {
+          "output": "waa:get_nameless",
+          "count": 1,
+          "ingredients": {
+            "waa:nameless": 1
+          }
+        },
+        {
+          "output": "waa:nameless",
+          "count": 1,
+          "ingredients": {
+            "waa:get_nameless": 1
+          }
+        },
+        {
+          "output": "waa:get_the_obliterator",
+          "count": 1,
+          "ingredients": {
+            "waa:the_obliterator": 1
+          }
+        },
+        {
+          "output": "waa:the_obliterator",
+          "count": 1,
+          "ingredients": {
+            "waa:get_the_obliterator": 1
+          }
+        },
+        {
+          "output": "waa:getinfinityarmor",
+          "count": 1,
+          "ingredients": {
+            "waa:infinity_chestplate": 1,
+            "waa:infinity_helmet": 1,
+            "waa:infinity_leggings": 1,
+            "waa:infinity_boots": 1
+          }
+        },
+        {
+          "output": "waa:infinity_chestplate",
+          "count": 4,
+          "ingredients": {
+            "waa:getinfinityarmor": 1
+          }
+        },
+        {
+          "output": "waa:infinity_helmet",
+          "count": 4,
+          "ingredients": {
+            "waa:getinfinityarmor": 1
+          }
+        },
+        {
+          "output": "waa:infinity_leggings",
+          "count": 4,
+          "ingredients": {
+            "waa:getinfinityarmor": 1
+          }
+        },
+        {
+          "output": "waa:infinity_boots",
+          "count": 4,
+          "ingredients": {
+            "waa:getinfinityarmor": 1
+          }
+        },
+        {
+          "output": "waa:getinfinitymatterdivinesword",
+          "count": 1,
+          "ingredients": {
+            "waa:i_m_divine": 1
+          }
+        },
+        {
+          "output": "waa:i_m_divine",
+          "count": 1,
+          "ingredients": {
+            "waa:getinfinitymatterdivinesword": 1
+          }
+        },
+        {
+          "output": "waa:get_infinity_final_antimatter_annihilator_rifle",
+          "count": 1,
+          "ingredients": {
+            "waa:infinity_final_antimatter_annihilator_rifle": 1
+          }
+        },
+        {
+          "output": "waa:infinity_final_antimatter_annihilator_rifle",
+          "count": 1,
+          "ingredients": {
+            "waa:get_infinity_final_antimatter_annihilator_rifle": 1
+          }
+        },
+        {
+          "output": "waa:right_click_me",
+          "count": 1,
+          "ingredients": {
+            "waa:i_m_dominator": 1
+          }
+        },
+        {
+          "output": "waa:i_m_dominator",
+          "count": 1,
+          "ingredients": {
+            "waa:right_click_me": 1
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "waa:chaos_block",
+    "waa:compressed_chaos_block",
+    "waa:double_compressed_chaos_block",
+    "waa:triple_compressed_chaos_block",
+    "waa:chaotic_ingot_block",
+    "waa:final_chaotic_matter_block",
+    "waa:chaotic_dragon_ritual_stone"
+  ]
+}

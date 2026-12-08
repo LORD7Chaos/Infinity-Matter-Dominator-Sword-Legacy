@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "III",
+    "III",
+    "III"
+  ],
+  "key": {
+    "I": {
+      "item": "waa:final_chaotic_matter_ingot"
+    }
+  },
+  "result": {
+    "item": "waa:final_chaotic_matter_block",
+    "count": 1
+  }
+}
