@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "normal": {
+      "model": "waa:black_hole_block"
+    },
+    "inventory": {
+      "model": "waa:black_hole_block"
+    }
+  }
+}

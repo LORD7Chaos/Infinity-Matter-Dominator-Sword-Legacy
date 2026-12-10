@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "FBF",
+    "BCB",
+    "FBF"
+  ],
+  "key": {
+    "F": {
+      "item": "waa:final_matter_singularity"
+    },
+    "B": {
+      "item": "waa:final_matter_singularity_block"
+    },
+    "C": {
+      "item": "waa:final_matter_singularity_chunk"
+    }
+  },
+  "result": {
+    "item": "waa:mini_black_hole",
+    "count": 1
+  }
+}

@@ -25,8 +25,14 @@ public final class FinalChaoticSwordOrbit {
  private FinalChaoticSwordOrbit() {}
 
  private static boolean holding(EntityPlayer player) {
-  Item sword = ModItems.get("final_chaotic_matter_sword");
-  return sword != null && (player.getHeldItemMainhand().getItem() == sword || player.getHeldItemOffhand().getItem() == sword);
+  return activeSword(player) != null;
+ }
+
+ private static Item activeSword(EntityPlayer player) {
+  Item merged = ModItems.get("chaotic_infinity_matter_dominator_sword");
+  if (merged != null && (player.getHeldItemMainhand().getItem() == merged || player.getHeldItemOffhand().getItem() == merged)) return merged;
+  Item original = ModItems.get("final_chaotic_matter_sword");
+  return original != null && (player.getHeldItemMainhand().getItem() == original || player.getHeldItemOffhand().getItem() == original) ? original : null;
  }
 
  @SubscribeEvent
@@ -60,8 +66,9 @@ public final class FinalChaoticSwordOrbit {
  }
 
  private static void renderOrbit(EntityPlayer player, double x, double y, double z, float partial) {
-  Item item = ModItems.get("final_chaotic_matter_sword");
+  Item item = activeSword(player);
   if (item == null) return;
+  int count = item == ModItems.get("chaotic_infinity_matter_dominator_sword") ? 6 : 3;
   Minecraft mc = Minecraft.getMinecraft();
   ItemStack display = new ItemStack(item);
   double time = player.ticksExisted + partial;
@@ -75,8 +82,8 @@ public final class FinalChaoticSwordOrbit {
    GlStateManager.enableDepth();
    GlStateManager.depthMask(true);
    RenderHelper.enableStandardItemLighting();
-   for (int i = 0; i < 3; i++) {
-    double angle = time * SPIN_SPEED + i * FULL_TURN / 3.0D;
+   for (int i = 0; i < count; i++) {
+    double angle = time * SPIN_SPEED + i * FULL_TURN / count;
     double sx = x + Math.cos(angle) * RADIUS;
     double sy = y + 1.12D + Math.sin(time * 0.085D + i * 2.2D) * 0.12D;
     double sz = z + Math.sin(angle) * RADIUS;

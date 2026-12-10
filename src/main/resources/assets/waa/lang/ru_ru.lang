@@ -198,3 +198,17 @@ tooltip.waa.final_chaotic_matter_sword.damage_info=§7Урон каждого у
 tooltip.waa.final_chaotic_matter_sword.speed_info=§7Скорость атаки 1–100 выбирается при взятии меча в руку.
 tile.waa.chaotic_dragon_ritual_stone.name=Ритуальный камень хаотичного дракона
 entity.waa.chaotic_dragon.name=Хаотичный дракон
+
+item.waa.chaotic_infinity_matter_dominator_sword.name=Хаотический меч-доминатор бесконечной материи
+item.waa.mini_black_hole.name=Мини-чёрная дыра
+item.waa.black_hole.name=Чёрная дыра
+item.waa.big_black_hole.name=Большая чёрная дыра
+tile.waa.mini_black_hole_block.name=Блок мини-чёрных дыр
+tile.waa.black_hole_block.name=Блок чёрных дыр
+tile.waa.big_black_hole_block.name=Блок больших чёрных дыр
+item.waa.void_infinity_final_antimatter_black_hole_annihilator_rifle.name=Void Infinity Final Antimatter Black Hole Annihilator Rifle
+tooltip.waa.void_rifle.shot=ПКМ: один выстрел - и поле боя превращается в личный конец света.
+tooltip.waa.void_rifle.lightning=Пустотная кара накрывает врагов так быстро, что понять случившееся они уже не успеют.
+tooltip.waa.void_rifle.invulnerable=Пока эта винтовка у тебя в руках, смерть теряет право даже смотреть в твою сторону.
+tooltip.waa.void_rifle.buffs=Она делает тебя бессмертным и осыпает владельца целой бурей безумно крутых эффектов.
+tooltip.waa.void_rifle.buffs2=Это уже не просто оружие. Это личный режим бога, сжатый в форме винтовки.

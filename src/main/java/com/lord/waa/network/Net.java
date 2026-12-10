@@ -62,25 +62,29 @@ public final class Net {
  public static class RedLightningMessage implements IMessage {
   public double sx, sy, sz, tx, ty, tz;
   public long seed;
+  public boolean white;
 
   public RedLightningMessage() {}
 
-  public RedLightningMessage(double sx, double sy, double sz, double tx, double ty, double tz, long seed) {
+  public RedLightningMessage(double sx, double sy, double sz, double tx, double ty, double tz, long seed, boolean white) {
    this.sx = sx; this.sy = sy; this.sz = sz;
    this.tx = tx; this.ty = ty; this.tz = tz;
    this.seed = seed;
+   this.white = white;
   }
 
   @Override public void fromBytes(ByteBuf buf) {
    sx = buf.readDouble(); sy = buf.readDouble(); sz = buf.readDouble();
    tx = buf.readDouble(); ty = buf.readDouble(); tz = buf.readDouble();
    seed = buf.readLong();
+   white = buf.readBoolean();
   }
 
   @Override public void toBytes(ByteBuf buf) {
    buf.writeDouble(sx); buf.writeDouble(sy); buf.writeDouble(sz);
    buf.writeDouble(tx); buf.writeDouble(ty); buf.writeDouble(tz);
    buf.writeLong(seed);
+   buf.writeBoolean(white);
   }
  }
 
@@ -89,7 +93,7 @@ public final class Net {
    net.minecraftforge.fml.common.FMLCommonHandler.instance().getWorldThread(ctx.netHandler).addScheduledTask(new Runnable() {
     @Override public void run() {
      com.lord.waa.client.FinalChaoticRedLightningRenderer.add(msg.sx, msg.sy, msg.sz,
-         msg.tx, msg.ty, msg.tz, msg.seed);
+         msg.tx, msg.ty, msg.tz, msg.seed, msg.white);
     }
    });
    return null;

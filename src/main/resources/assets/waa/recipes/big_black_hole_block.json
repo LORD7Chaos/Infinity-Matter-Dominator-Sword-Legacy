@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AAA",
+    "AAA",
+    "AAA"
+  ],
+  "key": {
+    "A": {
+      "item": "waa:big_black_hole"
+    }
+  },
+  "result": {
+    "item": "waa:big_black_hole_block",
+    "count": 1
+  }
+}

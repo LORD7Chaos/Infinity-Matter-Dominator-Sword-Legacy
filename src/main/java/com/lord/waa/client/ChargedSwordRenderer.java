@@ -22,6 +22,7 @@ public final class ChargedSwordRenderer extends TileEntityItemStackRenderer {
     private static final float[][] RAYS = new float[100][6];
     private final boolean ingot;
     private final boolean blockItem;
+    private final boolean darkMode;
     private ItemCameraTransforms.TransformType currentType = ItemCameraTransforms.TransformType.GUI;
     private IBakedModel currentModel;
     private FloatBuffer overlayCorrection;
@@ -31,8 +32,13 @@ public final class ChargedSwordRenderer extends TileEntityItemStackRenderer {
     }
 
     public ChargedSwordRenderer(boolean ingot, boolean blockItem) {
+        this(ingot, blockItem, false);
+    }
+
+    public ChargedSwordRenderer(boolean ingot, boolean blockItem, boolean darkMode) {
         this.ingot = ingot;
         this.blockItem = blockItem;
+        this.darkMode = darkMode;
     }
 
     static {
@@ -93,8 +99,9 @@ public final class ChargedSwordRenderer extends TileEntityItemStackRenderer {
                             overlayCorrection.rewind();
                             GL11.glMultMatrix(overlayCorrection);
                         }
-                        drawStar(time);
-                        GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE);
+                        if (darkMode) drawDarkCircle(time);
+                        else drawStar(time);
+                        if (!darkMode) GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE);
                         drawRays(time);
                     } finally {
                         GL11.glPopMatrix();
@@ -119,6 +126,35 @@ public final class ChargedSwordRenderer extends TileEntityItemStackRenderer {
             } finally {
                 GL11.glPopMatrix();
             }
+        } finally {
+            GL11.glPopMatrix();
+        }
+    }
+
+    private void drawDarkCircle(float time) {
+        GL11.glPushMatrix();
+        try {
+            GL11.glTranslatef(0.5F, 0.5F, 0.02F);
+            BufferBuilder b = Tessellator.getInstance().getBuffer();
+            float radius = 0.46F;
+            b.begin(GL11.GL_TRIANGLE_FAN, DefaultVertexFormats.POSITION_COLOR);
+            b.pos(0, 0, 0).color(0.01F, 0.01F, 0.02F, 0.75F).endVertex();
+            for (int i = 0; i <= 64; i++) {
+                double a = i * Math.PI * 2.0 / 64;
+                b.pos(Math.cos(a) * radius, Math.sin(a) * radius, 0)
+                 .color(0.12F, 0.12F, 0.15F, 0.15F).endVertex();
+            }
+            Tessellator.getInstance().draw();
+            GL11.glRotatef(time * -20.0F, 0, 0, 1);
+            b.begin(GL11.GL_QUADS, DefaultVertexFormats.POSITION_COLOR);
+            for (int i = 0; i < 64; i++) {
+                double a = i * Math.PI * 2.0 / 64;
+                double next = (i + 1) * Math.PI * 2.0 / 64;
+                float shade = 0.16F + 0.11F * (float)(0.5 + 0.5 * Math.sin(a * 2 + time * 0.6));
+                for (double[] xy : new double[][]{{Math.cos(a)*0.42,Math.sin(a)*0.42},{Math.cos(a)*0.40,Math.sin(a)*0.40},{Math.cos(next)*0.40,Math.sin(next)*0.40},{Math.cos(next)*0.42,Math.sin(next)*0.42}})
+                    b.pos(xy[0], xy[1], 0.01).color(shade,shade,shade,0.90F).endVertex();
+            }
+            Tessellator.getInstance().draw();
         } finally {
             GL11.glPopMatrix();
         }
@@ -184,10 +220,13 @@ public final class ChargedSwordRenderer extends TileEntityItemStackRenderer {
             for (float[] ray : RAYS) {
                 double angle = Math.toRadians(ray[0]);
                 float pulse = 0.55F + 0.45F * (float) Math.sin(time * ray[5] + ray[4]);
-                float length = ray[1] * pulse;
+                float length = ray[1] * pulse * (darkMode ? 0.55F : 1.0F);
                 float width = ray[2];
                 int color = java.awt.Color.HSBtoRGB((ray[3] + time * 0.08F) % 1.0F, 1.0F, 1.0F);
-                int r = (color >> 16) & 255, g = (color >> 8) & 255, blue = color & 255;
+                int shade = (int)(18.0F + 50.0F * (0.5F + 0.5F * (float)Math.sin(time * 1.5F + ray[4])));
+                int r = darkMode ? shade : ((color >> 16) & 255);
+                int g = darkMode ? shade : ((color >> 8) & 255);
+                int blue = darkMode ? shade + 3 : (color & 255);
                 int alpha = (int) (220.0F * pulse);
                 float cos = (float) Math.cos(angle);
                 float sin = (float) Math.sin(angle);

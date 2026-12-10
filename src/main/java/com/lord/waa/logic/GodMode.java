@@ -37,6 +37,7 @@ public final class GodMode {
  public void apply(EntityLivingBase e, ItemStack stack) {
   World w = e.world;
   if (w.isRemote) return;
+  if (e instanceof EntityPlayer && HeldWeaponEffects.isTransitioning((EntityPlayer) e)) return;
   double x = e.posX, y = e.posY, z = e.posZ;
   EntityPlayer p = e instanceof EntityPlayer ? (EntityPlayer) e : null;
   if (attributes && p != null) GodAttributes.apply(p, true);
@@ -49,22 +50,23 @@ public final class GodMode {
    Fx.particle(w, EnumParticleTypes.END_ROD, x, y, z, 6, 1, 1, 1, 0.3);
    Fx.particle(w, EnumParticleTypes.ENCHANTMENT_TABLE, x, y, z, 6, 1, 1, 1, 1.0);
   }
-  Fx.eff(e, MobEffects.SPEED, Fx.LONG, 6);
-  Fx.eff(e, MobEffects.JUMP_BOOST, Fx.LONG, 6);
-  Fx.eff(e, MobEffects.STRENGTH, Fx.LONG, 255);
-  Fx.eff(e, MobEffects.REGENERATION, Fx.LONG, 255);
-  Fx.eff(e, MobEffects.RESISTANCE, Fx.LONG, 255);
-  Fx.eff(e, MobEffects.FIRE_RESISTANCE, Fx.LONG, 255);
-  Fx.eff(e, MobEffects.WATER_BREATHING, Fx.LONG, 255);
-  Fx.eff(e, MobEffects.NIGHT_VISION, Fx.LONG, 255);
-  Fx.eff(e, MobEffects.ABSORPTION, Fx.LONG, absorption);
-  Fx.eff(e, MobEffects.SATURATION, Fx.LONG, 255);
-  Fx.eff(e, MobEffects.LUCK, Fx.LONG, 255);
-  if (haste) Fx.eff(e, MobEffects.HASTE, Fx.LONG, 255);
-  Fx.eff(e, ModPotions.DIVINE_POWER, Fx.LONG, 255);
-  if (evolved) Fx.eff(e, ModPotions.EVOLVED_POWER, Fx.LONG, 255);
+  heldEffect(e, MobEffects.SPEED, 6);
+  heldEffect(e, MobEffects.JUMP_BOOST, 6);
+  heldEffect(e, MobEffects.STRENGTH, 255);
+  heldEffect(e, MobEffects.REGENERATION, 255);
+  heldEffect(e, MobEffects.RESISTANCE, 255);
+  heldEffect(e, MobEffects.FIRE_RESISTANCE, 255);
+  heldEffect(e, MobEffects.WATER_BREATHING, 255);
+  heldEffect(e, MobEffects.NIGHT_VISION, 255);
+  heldEffect(e, MobEffects.ABSORPTION, absorption);
+  heldEffect(e, MobEffects.SATURATION, 255);
+  heldEffect(e, MobEffects.LUCK, 255);
+  if (haste) heldEffect(e, MobEffects.HASTE, 255);
+  heldEffect(e, ModPotions.DIVINE_POWER, 255);
+  if (evolved) heldEffect(e, ModPotions.EVOLVED_POWER, 255);
   if (p != null) {
-   Fx.abilities(p, true, true, true);
+   if (ItemHooks.isBuffWeaponHeld(p)) HeldWeaponEffects.abilities(p, true, true, true);
+   else Fx.abilities(p, true, true, true);
    if (WaaConfig.godModeSetsKeepInventory && !w.getGameRules().getBoolean("keepInventory")) w.getGameRules().setOrCreateGameRule("keepInventory", "true");
   }
   if (removes) {
@@ -84,6 +86,12 @@ public final class GodMode {
   }
   if (strip && stack != null && !stack.isEmpty() && stack.isItemEnchanted()) stripEnchantments(stack);
  }
+ private static void heldEffect(EntityLivingBase entity, net.minecraft.potion.Potion effect, int amplifier) {
+  if (entity instanceof EntityPlayer && ItemHooks.isBuffWeaponHeld((EntityPlayer) entity))
+   HeldWeaponEffects.grant(entity, effect, amplifier, false);
+  else Fx.eff(entity, effect, Fx.LONG, amplifier);
+ }
+
  private static void stripEnchantments(ItemStack stack) {
   Map<Enchantment, Integer> m = EnchantmentHelper.getEnchantments(stack);
   boolean changed = false;

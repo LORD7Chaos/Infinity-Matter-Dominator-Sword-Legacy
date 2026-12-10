@@ -39,8 +39,9 @@ public final class FinalChaoticSwordOrbitDamage {
   Entity source = event.getSource().getTrueSource();
   if (!(source instanceof EntityPlayer) || event.getSource().getImmediateSource() != source) return;
   EntityPlayer player = (EntityPlayer) source;
-  Item sword = ModItems.get("final_chaotic_matter_sword");
-  if (sword == null || player.getHeldItemMainhand().getItem() != sword) return;
+  Item original = ModItems.get("final_chaotic_matter_sword");
+  Item merged = ModItems.get("chaotic_infinity_matter_dominator_sword");
+  if (player.getHeldItemMainhand().getItem() != original && player.getHeldItemMainhand().getItem() != merged) return;
   event.setAmount(randomDamage(player.world));
  }
 
@@ -49,14 +50,17 @@ public final class FinalChaoticSwordOrbitDamage {
   if (event.phase != TickEvent.Phase.END || event.player.world.isRemote) return;
   EntityPlayer player = event.player;
   if (!player.isEntityAlive() || player.isSpectator()) return;
-  Item sword = ModItems.get("final_chaotic_matter_sword");
+  Item merged = ModItems.get("chaotic_infinity_matter_dominator_sword");
+  Item original = ModItems.get("final_chaotic_matter_sword");
+  Item sword = (merged != null && (player.getHeldItemMainhand().getItem() == merged || player.getHeldItemOffhand().getItem() == merged)) ? merged : original;
   if (sword == null || (player.getHeldItemMainhand().getItem() != sword && player.getHeldItemOffhand().getItem() != sword)) return;
+  int count = sword == merged ? 6 : 3;
 
   double time = player.ticksExisted;
   long worldTime = player.world.getTotalWorldTime();
   DamageSource source = DamageSource.causePlayerDamage(player);
-  for (int i = 0; i < 3; i++) {
-   double angle = time * SPIN_SPEED + i * FULL_TURN / 3.0D;
+  for (int i = 0; i < count; i++) {
+   double angle = time * SPIN_SPEED + i * FULL_TURN / count;
    double x = player.posX + Math.cos(angle) * RADIUS;
    double y = player.posY + 1.12D + Math.sin(time * 0.085D + i * 2.2D) * 0.12D;
    double z = player.posZ + Math.sin(angle) * RADIUS;

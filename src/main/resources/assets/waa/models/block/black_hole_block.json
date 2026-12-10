@@ -1,0 +1,6 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "waa:blocks/black_hole_block"
+  }
+}

@@ -26,7 +26,7 @@ public final class FinalChaoticRedLightningRenderer {
 
  private FinalChaoticRedLightningRenderer() {}
 
- public static void add(double sx, double sy, double sz, double tx, double ty, double tz, long seed) {
+ public static void add(double sx, double sy, double sz, double tx, double ty, double tz, long seed, boolean white) {
   Minecraft mc = Minecraft.getMinecraft();
   if (mc.world == null) return;
   if (activeWorld != mc.world) {
@@ -35,7 +35,7 @@ public final class FinalChaoticRedLightningRenderer {
   }
   if (ACTIVE.size() >= MAX_EFFECTS) ACTIVE.remove(0);
   ACTIVE.add(new Flash(new Vec3d(sx, sy, sz), new Vec3d(tx, ty, tz),
-      seed, mc.world.getTotalWorldTime()));
+      seed, mc.world.getTotalWorldTime(), white));
  }
 
  @SubscribeEvent
@@ -92,8 +92,13 @@ public final class FinalChaoticRedLightningRenderer {
     float life = (now - flash.startTick + partial) / (float) DURATION_TICKS;
     float alpha = Math.max(0.0F, 1.0F - life);
     for (int i = 0; i < BOLT_COUNT; i++) {
-     drawBolt(flash, i, 4.0F, 0.95F, 0.03F, 0.08F, alpha * 0.40F);
-     drawBolt(flash, i, 2.0F, 1.0F, 0.2F, 0.22F, alpha);
+     if (flash.white) {
+      drawBolt(flash, i, 4.0F, 0.52F, 0.66F, 0.82F, alpha * 0.38F);
+      drawBolt(flash, i, 2.0F, 1.0F, 1.0F, 1.0F, alpha);
+     } else {
+      drawBolt(flash, i, 4.0F, 0.95F, 0.03F, 0.08F, alpha * 0.40F);
+      drawBolt(flash, i, 2.0F, 1.0F, 0.2F, 0.22F, alpha);
+     }
     }
    }
   } finally {
@@ -154,8 +159,10 @@ public final class FinalChaoticRedLightningRenderer {
  private static final class Flash {
   private final Vec3d start, end;
   private final long seed, startTick;
-  private Flash(Vec3d start, Vec3d end, long seed, long startTick) {
+  private final boolean white;
+  private Flash(Vec3d start, Vec3d end, long seed, long startTick, boolean white) {
    this.start = start; this.end = end; this.seed = seed; this.startTick = startTick;
+   this.white = white;
   }
  }
 }

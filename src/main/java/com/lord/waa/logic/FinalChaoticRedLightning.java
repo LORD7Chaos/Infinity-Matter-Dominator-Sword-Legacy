@@ -37,7 +37,7 @@ public final class FinalChaoticRedLightning {
   if (event.getWorld().isRemote) return;
   Item sword = ModItems.get("final_chaotic_matter_sword");
   ItemStack stack = event.getItemStack();
-  if (sword != null && !stack.isEmpty() && stack.getItem() == sword) {
+  if (!stack.isEmpty() && (stack.getItem() == sword || stack.getItem() == ModItems.get("chaotic_infinity_matter_dominator_sword"))) {
    cast(event.getWorld(), event.getEntityPlayer(), stack);
   }
  }
@@ -63,13 +63,14 @@ public final class FinalChaoticRedLightning {
 
  public static void cast(World world, EntityPlayer player, ItemStack held) {
   if (world.isRemote || !player.isEntityAlive() || player.isSpectator()) return;
-  Item sword = ModItems.get("final_chaotic_matter_sword");
-  if (sword == null || held.isEmpty() || held.getItem() != sword || player.getCooldownTracker().hasCooldown(sword)) return;
+  Item sword = held.isEmpty() ? null : held.getItem();
+  if (sword == null || (sword != ModItems.get("final_chaotic_matter_sword") && sword != ModItems.get("chaotic_infinity_matter_dominator_sword")) || player.getCooldownTracker().hasCooldown(sword)) return;
 
   AxisAlignedBB searchBox = player.getEntityBoundingBox().grow(RADIUS);
   List<EntityLivingBase> nearby = world.getEntitiesWithinAABB(EntityLivingBase.class, searchBox);
   Vec3d look = player.getLookVec();
   Vec3d start = player.getPositionEyes(1.0F).add(new Vec3d(look.x * 0.65D, look.y * 0.65D - 0.18D, look.z * 0.65D));
+  boolean white = sword == ModItems.get("chaotic_infinity_matter_dominator_sword");
   int found = 0;
 
   for (EntityLivingBase target : nearby) {
@@ -79,7 +80,7 @@ public final class FinalChaoticRedLightning {
    double ty = target.posY + target.height * 0.65D;
    double tz = target.posZ;
    Net.CHANNEL.sendToAllAround(
-       new Net.RedLightningMessage(start.x, start.y, start.z, tx, ty, tz, world.rand.nextLong()),
+       new Net.RedLightningMessage(start.x, start.y, start.z, tx, ty, tz, world.rand.nextLong(), white),
        new NetworkRegistry.TargetPoint(world.provider.getDimension(), player.posX, player.posY, player.posZ, 64.0D));
 
    for (int i = 0; i < BOLTS_PER_TARGET && target.isEntityAlive(); i++) {
@@ -99,7 +100,7 @@ public final class FinalChaoticRedLightning {
   if (found == 0) {
    Vec3d end = start.add(new Vec3d(look.x * 4.0D, look.y * 4.0D, look.z * 4.0D));
    Net.CHANNEL.sendToAllAround(
-       new Net.RedLightningMessage(start.x, start.y, start.z, end.x, end.y, end.z, world.rand.nextLong()),
+       new Net.RedLightningMessage(start.x, start.y, start.z, end.x, end.y, end.z, world.rand.nextLong(), white),
        new NetworkRegistry.TargetPoint(world.provider.getDimension(), player.posX, player.posY, player.posZ, 64.0D));
   }
 

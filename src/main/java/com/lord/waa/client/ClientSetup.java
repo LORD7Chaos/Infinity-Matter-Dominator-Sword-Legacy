@@ -43,6 +43,7 @@ public final class ClientSetup {
    Keyboard.KEY_U, Keyboard.KEY_Z, Keyboard.KEY_RETURN, Keyboard.KEY_N, Keyboard.KEY_V};
  private static final KeyBinding[] KEYS = new KeyBinding[10];
  private static final Pattern UNTRANSLATED_ENCHANT_LEVEL = Pattern.compile("enchantment\\.level\\.([A-Za-z0-9_-]+)");
+ private static final char[] DARK_COLORS = {'0', '8', '7', '8'};
  private static final char[] RAINBOW_COLORS = {'c', '6', 'e', 'a', 'b', '9', 'd', '5'};
 
  private static String fixEnchantLevels(String text) {
@@ -69,6 +70,19 @@ public final class ClientSetup {
    result.append('\u00A7').append(RAINBOW_COLORS[(index++ + shift) % RAINBOW_COLORS.length]).append(c);
   }
   return result.append(TextFormatting.RESET).toString();
+ }
+
+ private static String darkWave(String text) {
+  StringBuilder out = new StringBuilder(text.length() * 3);
+  double tick = System.currentTimeMillis() / 340.0D;
+  for (int i = 0; i < text.length(); i++) {
+   char c = text.charAt(i);
+   if (c == ' ') { out.append(c); continue; }
+   int index = (int)Math.round(1.5D + 1.5D * Math.sin(i * 0.58D - tick));
+   index = Math.max(0, Math.min(3, index));
+   out.append('\u00A7').append(DARK_COLORS[index]).append(c);
+  }
+  return out.append(TextFormatting.RESET).toString();
  }
 
  @SubscribeEvent
@@ -117,6 +131,36 @@ public final class ClientSetup {
    }
    return;
   }
+  if (event.getItemStack().getItem() == ModItems.get("void_infinity_final_antimatter_black_hole_annihilator_rifle")) {
+   lines.add(1, TextFormatting.WHITE + net.minecraft.client.resources.I18n.format("tooltip.waa.void_rifle.shot"));
+   lines.add(2, TextFormatting.GRAY + net.minecraft.client.resources.I18n.format("tooltip.waa.void_rifle.lightning"));
+   lines.add(3, TextFormatting.WHITE + net.minecraft.client.resources.I18n.format("tooltip.waa.void_rifle.invulnerable"));
+   lines.add(4, TextFormatting.DARK_GRAY + net.minecraft.client.resources.I18n.format("tooltip.waa.void_rifle.buffs"));
+   lines.add(5, TextFormatting.GRAY + net.minecraft.client.resources.I18n.format("tooltip.waa.void_rifle.buffs2"));
+   String damage = net.minecraft.client.resources.I18n.format("attribute.name.generic.attackDamage");
+   String speed = net.minecraft.client.resources.I18n.format("attribute.name.generic.attackSpeed");
+   for (int i = 1; i < lines.size(); i++) {
+    String unformatted = TextFormatting.getTextWithoutFormattingCodes(lines.get(i));
+    if (unformatted == null) continue;
+    if (unformatted.contains(damage)) {
+     lines.set(i, TextFormatting.DARK_GRAY + "Void" + TextFormatting.GRAY + " " + damage);
+    } else if (unformatted.contains(speed)) {
+     lines.set(i, TextFormatting.DARK_GRAY + "Void" + TextFormatting.GRAY + " " + speed);
+    }
+   }
+   return;
+  }
+  if (event.getItemStack().getItem() == ModItems.get("chaotic_infinity_matter_dominator_sword")) {
+   String name = net.minecraft.client.resources.I18n.format("item.waa.chaotic_infinity_matter_dominator_sword.name");
+   lines.set(0, darkWave(name));
+   for (int i = 1; i < lines.size(); i++) {
+    String text = TextFormatting.getTextWithoutFormattingCodes(lines.get(i));
+    if (text != null && (text.contains(net.minecraft.client.resources.I18n.format("attribute.name.generic.attackDamage")) || text.contains(net.minecraft.client.resources.I18n.format("attribute.name.generic.attackSpeed")))) {
+     lines.set(i, darkWave(text));
+    }
+   }
+   return;
+  }
   if (event.getItemStack().getItem() != ModItems.get("charged_i_m_dominator")) return;
 
   String title = net.minecraft.client.resources.I18n.format("item.waa.charged_i_m_dominator.name");
@@ -134,17 +178,31 @@ public final class ClientSetup {
   }
  }
 
+ private static final ChargedSwordRenderer MERGED_RENDERER = new ChargedSwordRenderer(false, false, true);
+ private static final BlackHoleItemRenderer[] HOLE_RENDERERS = {
+     new BlackHoleItemRenderer(0), new BlackHoleItemRenderer(1), new BlackHoleItemRenderer(2)
+ };
  private static final ChargedSwordRenderer CHARGED_RENDERER = new ChargedSwordRenderer(false);
  private static final ChargedSwordRenderer INGOT_RENDERER = new ChargedSwordRenderer(true);
  private static final FinalChaoticIngotRenderer FINAL_CHAOTIC_INGOT_RENDERER = new FinalChaoticIngotRenderer();
  private static final FinalChaoticBlockRenderer FINAL_CHAOTIC_BLOCK_RENDERER = new FinalChaoticBlockRenderer();
+ private static final VoidRifleRenderer VOID_RIFLE_RENDERER = new VoidRifleRenderer();
 
  @SubscribeEvent
  public static void models(ModelRegistryEvent e) {
+  Item mergedSword = ModItems.get("chaotic_infinity_matter_dominator_sword");
+  if (mergedSword != null) mergedSword.setTileEntityItemStackRenderer(MERGED_RENDERER);
+  String[] holes = {"mini_black_hole", "black_hole", "big_black_hole"};
+  for (int index = 0; index < holes.length; index++) {
+   Item hole = ModItems.get(holes[index]);
+   if (hole != null) hole.setTileEntityItemStackRenderer(HOLE_RENDERERS[index]);
+  }
   Item chargedSword = ModItems.get("charged_i_m_dominator");
   if (chargedSword != null) chargedSword.setTileEntityItemStackRenderer(CHARGED_RENDERER);
   Item chaoticIngot = ModItems.get("chaotic_ingot");
   if (chaoticIngot != null) chaoticIngot.setTileEntityItemStackRenderer(INGOT_RENDERER);
+  Item voidRifle = ModItems.get("void_infinity_final_antimatter_black_hole_annihilator_rifle");
+  if (voidRifle != null) voidRifle.setTileEntityItemStackRenderer(VOID_RIFLE_RENDERER);
   Item finalChaoticIngot = ModItems.get("final_chaotic_matter_ingot");
   if (finalChaoticIngot != null) finalChaoticIngot.setTileEntityItemStackRenderer(FINAL_CHAOTIC_INGOT_RENDERER);
   Item finalChaoticBlock = Item.getItemFromBlock(ModBlocks.get("final_chaotic_matter_block"));
@@ -166,6 +224,14 @@ public final class ClientSetup {
  @SubscribeEvent
  public static void onModelBake(ModelBakeEvent event) {
   wrapGuiModel(event, "charged_i_m_dominator", CHARGED_RENDERER);
+  wrapGuiModel(event, "chaotic_infinity_matter_dominator_sword", MERGED_RENDERER);
+  wrapVoidRifleModel(event, "void_infinity_final_antimatter_black_hole_annihilator_rifle", VOID_RIFLE_RENDERER);
+  for (String hole : new String[]{"mini_black_hole", "black_hole", "big_black_hole"}) {
+   ModelResourceLocation loc = new ModelResourceLocation(new ResourceLocation("waa", hole), "inventory");
+   IBakedModel original = event.getModelRegistry().getObject(loc);
+   if (original != null && !(original instanceof BlackHoleBakedModel))
+    event.getModelRegistry().putObject(loc, new BlackHoleBakedModel(original));
+  }
   wrapGuiModel(event, "chaotic_ingot", INGOT_RENDERER);
   ModelResourceLocation finalIngotLocation = new ModelResourceLocation(new ResourceLocation("waa", "final_chaotic_matter_ingot"), "inventory");
   IBakedModel finalIngotModel = event.getModelRegistry().getObject(finalIngotLocation);
@@ -176,6 +242,15 @@ public final class ClientSetup {
   IBakedModel finalBlockModel = event.getModelRegistry().getObject(finalBlockLocation);
   if (finalBlockModel != null && !(finalBlockModel instanceof FinalChaoticBlockBakedModel)) {
    event.getModelRegistry().putObject(finalBlockLocation, new FinalChaoticBlockBakedModel(finalBlockModel));
+  }
+ }
+
+
+ private static void wrapVoidRifleModel(ModelBakeEvent event, String itemId, VoidRifleRenderer renderer) {
+  ModelResourceLocation location = new ModelResourceLocation(new ResourceLocation("waa", itemId), "inventory");
+  IBakedModel original = event.getModelRegistry().getObject(location);
+  if (original != null && !(original instanceof VoidRifleBakedModel)) {
+   event.getModelRegistry().putObject(location, new VoidRifleBakedModel(original, renderer));
   }
  }
 

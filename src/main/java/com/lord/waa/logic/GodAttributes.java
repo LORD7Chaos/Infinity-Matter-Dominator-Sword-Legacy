@@ -16,7 +16,7 @@ public final class GodAttributes {
  private static final UUID TOUGHNESS = UUID.fromString("5a7d1d10-7a11-4f0e-9a41-000000000003");
  private static final UUID REACH = UUID.fromString("5a7d1d10-7a11-4f0e-9a41-000000000004");
  private static final String REACH_NAME = "generic.reachDistance";
- private static final int GRACE_TICKS = 10;
+ private static final int GRACE_TICKS = 0;
 
  private static final Map<UUID, Integer> LAST = new HashMap<UUID, Integer>();
  public static void apply(EntityPlayer p, boolean full) {

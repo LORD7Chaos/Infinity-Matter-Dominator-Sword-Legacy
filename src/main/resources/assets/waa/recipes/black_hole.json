@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AAA",
+    "AAA",
+    "AAA"
+  ],
+  "key": {
+    "A": {
+      "item": "waa:mini_black_hole_block"
+    }
+  },
+  "result": {
+    "item": "waa:black_hole",
+    "count": 1
+  }
+}

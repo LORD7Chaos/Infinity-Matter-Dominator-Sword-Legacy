@@ -53,7 +53,7 @@ public class WaaItem extends Item {
  @Override
  public Multimap<String, AttributeModifier> getAttributeModifiers(EntityEquipmentSlot slot, ItemStack stack) {
   Multimap<String, AttributeModifier> map = super.getAttributeModifiers(slot, stack);
-  if (!"final_chaotic_matter_sword".equals(spec.id) || slot != EntityEquipmentSlot.MAINHAND) return map;
+  if (!("final_chaotic_matter_sword".equals(spec.id) || "chaotic_infinity_matter_dominator_sword".equals(spec.id)) || slot != EntityEquipmentSlot.MAINHAND) return map;
   Multimap<String, AttributeModifier> modifiers = HashMultimap.create(map);
   modifiers.removeAll(SharedMonsterAttributes.ATTACK_SPEED.getName());
   int speed = 1;
@@ -85,7 +85,7 @@ public class WaaItem extends Item {
  @Override
  public void onUpdate(ItemStack stack, World world, Entity entity, int slot, boolean selected) {
   super.onUpdate(stack, world, entity, slot, selected);
-  if (!world.isRemote && entity instanceof EntityPlayer && "final_chaotic_matter_sword".equals(spec.id)) {
+  if (!world.isRemote && entity instanceof EntityPlayer && ("final_chaotic_matter_sword".equals(spec.id) || "chaotic_infinity_matter_dominator_sword".equals(spec.id))) {
    NBTTagCompound tag = stack.getTagCompound();
    if (tag == null) {
     tag = new NBTTagCompound();

@@ -23,10 +23,15 @@ public final class Specs {
 
  public static final ItemSpec[] ITEMS = {
   new ItemSpec("annihilator",-1,"COMMON",false,true,64,true,127998.0D,96.0D),
+  new ItemSpec("mini_black_hole",3,"EPIC",false,true,1,false,0D,0D),
+  new ItemSpec("black_hole",3,"EPIC",false,true,1,false,0D,0D),
+  new ItemSpec("big_black_hole",3,"EPIC",false,true,1,false,0D,0D),
   new ItemSpec("chaos_ingot",3,"COMMON",false,false,64,false,0D,0D),
   new ItemSpec("chaotic_ingot",3,"RARE",false,false,64,false,0D,0D),
   new ItemSpec("final_chaotic_matter_ingot",3,"EPIC",false,false,64,false,0D,0D),
   new ItemSpec("final_chaotic_matter_sword",3,"EPIC",false,true,1,true,127998.0D,-2.4D),
+  new ItemSpec("chaotic_infinity_matter_dominator_sword",3,"EPIC",false,true,1,true,127998.0D,-2.4D),
+  new ItemSpec("void_infinity_final_antimatter_black_hole_annihilator_rifle",3,"EPIC",false,true,1,true,127998.0D,96.0D),
   new ItemSpec("chaoschunk",3,"RARE",false,false,64,false,0D,0D),
   new ItemSpec("chaoscrystal",3,"RARE",false,false,64,false,0D,0D),
   new ItemSpec("chaoticsword",3,"COMMON",false,true,64,false,CHAOTIC_DAMAGE,CHAOTIC_SPEED),
@@ -108,6 +113,9 @@ public final class Specs {
  };
 
  public static final BlockSpec[] BLOCKS = {
+  new BlockSpec("mini_black_hole_block",true,true,25.0F,500.0F,0,2,true,false,false,false,false),
+  new BlockSpec("black_hole_block",true,true,50.0F,1200.0F,0,2,true,false,false,false,false),
+  new BlockSpec("big_black_hole_block",true,true,100.0F,3600.0F,0,2,true,false,false,false,false),
   new BlockSpec("chaos_block",true,true,5.0F,10.0F,0,2,true,false,false,false,false),
   new BlockSpec("compressed_chaos_block",true,true,5.0F,10.0F,0,2,true,false,false,false,false),
   new BlockSpec("double_compressed_chaos_block",true,true,5.0F,10.0F,0,2,true,false,false,false,false),

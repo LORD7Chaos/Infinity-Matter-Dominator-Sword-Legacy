@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CBC",
+    "BIB",
+    "CBC"
+  ],
+  "key": {
+    "C": {
+      "item": "waa:chaotic_infinity_matter_dominator_sword"
+    },
+    "B": {
+      "item": "waa:big_black_hole_block"
+    },
+    "I": {
+      "item": "waa:infinity_final_antimatter_annihilator_rifle"
+    }
+  },
+  "result": {
+    "item": "waa:void_infinity_final_antimatter_black_hole_annihilator_rifle",
+    "count": 1
+  }
+}

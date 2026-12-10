@@ -198,3 +198,17 @@ tooltip.waa.final_chaotic_matter_sword.damage_info=§7Each hit deals random dama
 tooltip.waa.final_chaotic_matter_sword.speed_info=§7Attack speed rolls from 1 to 100 when equipped.
 tile.waa.chaotic_dragon_ritual_stone.name=Chaotic Dragon Ritual Stone
 entity.waa.chaotic_dragon.name=Chaotic Dragon
+
+item.waa.chaotic_infinity_matter_dominator_sword.name=Chaotic Infinity Matter Dominator Sword
+item.waa.mini_black_hole.name=Mini Black Hole
+item.waa.black_hole.name=Black Hole
+item.waa.big_black_hole.name=Big Black Hole
+tile.waa.mini_black_hole_block.name=Mini Black Hole Block
+tile.waa.black_hole_block.name=Black Hole Block
+tile.waa.big_black_hole_block.name=Big Black Hole Block
+item.waa.void_infinity_final_antimatter_black_hole_annihilator_rifle.name=Void Infinity Final Antimatter Black Hole Annihilator Rifle
+tooltip.waa.void_rifle.shot=Right-click once, and the battlefield turns into your own personal apocalypse.
+tooltip.waa.void_rifle.lightning=Void-born judgment crashes down so fast that enemies never get a second chance.
+tooltip.waa.void_rifle.invulnerable=While this rifle rests in your hands, death loses the right to even look your way.
+tooltip.waa.void_rifle.buffs=It makes you immortal and drowns its wielder in a storm of ridiculously powerful effects.
+tooltip.waa.void_rifle.buffs2=This is not just a weapon anymore. It is a pocket-sized god mode forged into a rifle.

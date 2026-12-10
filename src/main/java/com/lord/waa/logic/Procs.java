@@ -32,13 +32,18 @@ public final class Procs {
  public static void potionTick(String id, EntityLivingBase e) { potion(id, e, false); }
  private static void potion(String id, EntityLivingBase e, boolean start) {
   if (e.world.isRemote) return;
+  if (e instanceof EntityPlayer && HeldWeaponEffects.isTransitioning((EntityPlayer) e)) return;
   switch (id) {
    case "chaotic_wither": e.attackEntityFrom(net.minecraft.util.DamageSource.OUT_OF_WORLD, start ? 1000.0F : 100.0F); break;
    case "reject": Fx.generic(e, 5); Fx.magic(e, 5); e.setHealth(0.0F); break;
    case "kill": Fx.void2(e); e.setHealth(0.0F); break;
    case "divine_power":
     e.setHealth(1000.0F);
-    if (e instanceof EntityPlayer) Fx.abilities((EntityPlayer) e, true, true, false);
+    if (e instanceof EntityPlayer) {
+     EntityPlayer player = (EntityPlayer) e;
+     if (ItemHooks.isBuffWeaponHeld(player)) HeldWeaponEffects.abilities(player, true, true, false);
+     else Fx.abilities(player, true, true, false);
+    }
     break;
    case "evolved_infinity_final_ultimate_divine_end_dominator_power": GodMode.AAA.apply(e, ItemStack.EMPTY); break;
    default: break;
@@ -63,19 +68,19 @@ public final class Procs {
   Fx.particle(e.world, EnumParticleTypes.PORTAL, e.posX, e.posY, e.posZ, 5, 3, 3, 3, 1.0);
  }
  public static void waaSwordHandTick(EntityLivingBase e) {
-  Fx.effAmbient(e, MobEffects.STRENGTH, Fx.LONG, 255);
-  Fx.effAmbient(e, MobEffects.REGENERATION, Fx.LONG, 255);
-  Fx.effAmbient(e, MobEffects.RESISTANCE, Fx.LONG, 255);
-  Fx.effAmbient(e, MobEffects.FIRE_RESISTANCE, Fx.LONG, 255);
-  Fx.effAmbient(e, MobEffects.WATER_BREATHING, Fx.LONG, 255);
-  Fx.effAmbient(e, MobEffects.NIGHT_VISION, Fx.LONG, 255);
-  Fx.effAmbient(e, MobEffects.SPEED, Fx.LONG, 6);
-  Fx.effAmbient(e, MobEffects.JUMP_BOOST, Fx.LONG, 6);
-  Fx.effAmbient(e, MobEffects.SATURATION, Fx.LONG, 255);
+  HeldWeaponEffects.grant(e, MobEffects.STRENGTH, 255, true);
+  HeldWeaponEffects.grant(e, MobEffects.REGENERATION, 255, true);
+  HeldWeaponEffects.grant(e, MobEffects.RESISTANCE, 255, true);
+  HeldWeaponEffects.grant(e, MobEffects.FIRE_RESISTANCE, 255, true);
+  HeldWeaponEffects.grant(e, MobEffects.WATER_BREATHING, 255, true);
+  HeldWeaponEffects.grant(e, MobEffects.NIGHT_VISION, 255, true);
+  HeldWeaponEffects.grant(e, MobEffects.SPEED, 6, true);
+  HeldWeaponEffects.grant(e, MobEffects.JUMP_BOOST, 6, true);
+  HeldWeaponEffects.grant(e, MobEffects.SATURATION, 255, true);
   if (e instanceof EntityPlayer) {
    EntityPlayer p = (EntityPlayer) e;
    GodAttributes.apply(p, true);
-   Fx.abilities(p, true, false, true);
+   HeldWeaponEffects.abilities(p, true, false, true);
   }
   e.setHealth(1000.0F);
   e.setNoGravity(false);
@@ -132,6 +137,10 @@ public final class Procs {
   s.addEnchantment(Enchantments.FIRE_ASPECT, 127); s.addEnchantment(Enchantments.LOOTING, 10); s.addEnchantment(Enchantments.SWEEPING, 3);
  }
  public static void chargedDominatorEnchantments(ItemStack stack) {
+  chargedDominatorEnchantments(stack, 1);
+ }
+
+ public static void chargedDominatorEnchantments(ItemStack stack, int multiplier) {
   if (stack.isEmpty()) return;
   java.util.Map<Enchantment, Integer> enchants = EnchantmentHelper.getEnchantments(stack);
   Enchantment[] required = {
@@ -149,8 +158,8 @@ public final class Procs {
   boolean changed = false;
   for (int i = 0; i < required.length; i++) {
    Integer current = enchants.get(required[i]);
-   if (current == null || current.intValue() != levels[i]) {
-    enchants.put(required[i], levels[i]);
+   if (current == null || current.intValue() != levels[i] * multiplier) {
+    enchants.put(required[i], levels[i] * multiplier);
     changed = true;
    }
   }
@@ -158,7 +167,8 @@ public final class Procs {
  }
 
  public static void destroyerOfMatterTick(EntityLivingBase e) {
-  Fx.eff(e, MobEffects.HASTE, Fx.LONG, 255); Fx.eff(e, MobEffects.STRENGTH, Fx.LONG, 255);
+  HeldWeaponEffects.grant(e, MobEffects.HASTE, 255, false);
+  HeldWeaponEffects.grant(e, MobEffects.STRENGTH, 255, false);
  }
 
  public static void ahi(EntityLivingBase t) {
