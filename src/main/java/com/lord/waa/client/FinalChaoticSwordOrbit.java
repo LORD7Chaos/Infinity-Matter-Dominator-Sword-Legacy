@@ -30,7 +30,9 @@ public final class FinalChaoticSwordOrbit {
 
  private static boolean holding(Player player) {
   Item sword = ModItems.get("final_chaotic_matter_sword");
-  return sword != null && (player.getMainHandItem().getItem() == sword || player.getOffhandItem().getItem() == sword);
+  Item merged = ModItems.get("chaotic_infinity_matter_dominator_sword");
+  return sword != null && (player.getMainHandItem().getItem() == sword || player.getOffhandItem().getItem() == sword
+   || player.getMainHandItem().getItem() == merged || player.getOffhandItem().getItem() == merged);
  }
 
  @SubscribeEvent
@@ -59,13 +61,16 @@ public final class FinalChaoticSwordOrbit {
  }
 
  private static void renderOrbit(Player player, PoseStack ps, MultiBufferSource buffer, float partial, double x, double y, double z, int light) {
-  Item item = ModItems.get("final_chaotic_matter_sword");
+  Item merged = ModItems.get("chaotic_infinity_matter_dominator_sword");
+  boolean advanced = player.getMainHandItem().getItem() == merged || player.getOffhandItem().getItem() == merged;
+  Item item = advanced ? merged : ModItems.get("final_chaotic_matter_sword");
   if (item == null) return;
+  int count = advanced ? 6 : 3;
   Minecraft mc = Minecraft.getInstance();
   ItemStack display = new ItemStack(item);
   double time = player.tickCount + partial;
-  for (int i = 0; i < 3; i++) {
-   double angle = time * SPIN_SPEED + i * FULL_TURN / 3.0D;
+  for (int i = 0; i < count; i++) {
+   double angle = time * SPIN_SPEED + i * FULL_TURN / count;
    double sx = x + Math.cos(angle) * RADIUS;
    double sy = y + 1.12D + Math.sin(time * 0.085D + i * 2.2D) * 0.12D;
    double sz = z + Math.sin(angle) * RADIUS;

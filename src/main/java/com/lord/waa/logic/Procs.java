@@ -11,6 +11,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -31,13 +32,14 @@ public final class Procs {
  public static void potionTick(String id, LivingEntity e) { potion(id, e, false); }
  private static void potion(String id, LivingEntity e, boolean start) {
   if (e.level().isClientSide()) return;
+  if (e instanceof Player player && HeldWeaponEffects.isTransitioning(player)) return;
   switch (id) {
    case "chaotic_wither": e.hurt(e.damageSources().fellOutOfWorld(), start ? 1000.0F : 100.0F); break;
    case "reject": Fx.generic(e, 5); Fx.magic(e, 5); e.setHealth(0.0F); break;
    case "kill": Fx.void2(e); e.setHealth(0.0F); break;
    case "divine_power":
     e.setHealth(1000.0F);
-    if (e instanceof Player) Fx.abilities((Player) e, true, true, false);
+    if (e instanceof Player player && ItemHooks.isBuffWeaponHeld(player)) HeldWeaponEffects.abilities(player, true, true, false);
     break;
    case "evolved_infinity_final_ultimate_divine_end_dominator_power": GodMode.AAA.apply(e, ItemStack.EMPTY); break;
    default: break;
@@ -62,19 +64,19 @@ public final class Procs {
   Fx.particle(e.level(), ParticleTypes.PORTAL, e.getX(), e.getY(), e.getZ(), 5, 3, 3, 3, 1.0);
  }
  public static void waaSwordHandTick(LivingEntity e) {
-  Fx.effAmbient(e, MobEffects.DAMAGE_BOOST, Fx.LONG, 255);
-  Fx.effAmbient(e, MobEffects.REGENERATION, Fx.LONG, 255);
-  Fx.effAmbient(e, MobEffects.DAMAGE_RESISTANCE, Fx.LONG, 255);
-  Fx.effAmbient(e, MobEffects.FIRE_RESISTANCE, Fx.LONG, 255);
-  Fx.effAmbient(e, MobEffects.WATER_BREATHING, Fx.LONG, 255);
-  Fx.effAmbient(e, MobEffects.NIGHT_VISION, Fx.LONG, 255);
-  Fx.effAmbient(e, MobEffects.MOVEMENT_SPEED, Fx.LONG, 6);
-  Fx.effAmbient(e, MobEffects.JUMP, Fx.LONG, 6);
-  Fx.effAmbient(e, MobEffects.SATURATION, Fx.LONG, 255);
+  HeldWeaponEffects.grant(e, MobEffects.DAMAGE_BOOST, 255, true);
+  HeldWeaponEffects.grant(e, MobEffects.REGENERATION, 255, true);
+  HeldWeaponEffects.grant(e, MobEffects.DAMAGE_RESISTANCE, 255, true);
+  HeldWeaponEffects.grant(e, MobEffects.FIRE_RESISTANCE, 255, true);
+  HeldWeaponEffects.grant(e, MobEffects.WATER_BREATHING, 255, true);
+  HeldWeaponEffects.grant(e, MobEffects.NIGHT_VISION, 255, true);
+  HeldWeaponEffects.grant(e, MobEffects.MOVEMENT_SPEED, 6, true);
+  HeldWeaponEffects.grant(e, MobEffects.JUMP, 6, true);
+  HeldWeaponEffects.grant(e, MobEffects.SATURATION, 255, true);
   if (e instanceof Player) {
    Player p = (Player) e;
    GodAttributes.apply(p, true);
-   Fx.abilities(p, true, false, true);
+   HeldWeaponEffects.abilities(p, true, false, true);
   }
   e.setHealth(1000.0F);
   e.setNoGravity(false);
@@ -131,6 +133,10 @@ public final class Procs {
   s.enchant(Enchantments.FIRE_ASPECT, 127); s.enchant(Enchantments.MOB_LOOTING, 10); s.enchant(Enchantments.SWEEPING_EDGE, 3);
  }
  public static void chargedDominatorEnchantments(ItemStack stack) {
+  chargedDominatorEnchantments(stack, 1);
+ }
+
+ public static void chargedDominatorEnchantments(ItemStack stack, int multiplier) {
   if (stack.isEmpty()) return;
   Map<Enchantment, Integer> enchants = EnchantmentHelper.getEnchantments(stack);
   Enchantment[] required = {
@@ -145,6 +151,7 @@ public final class Procs {
     Enchantments.POWER_ARROWS
   };
   int[] levels = {256, 256, 256, 100, 256, 100, 100, 256, 256};
+  if (multiplier > 1) for (int i = 0; i < levels.length; i++) levels[i] *= multiplier;
   boolean changed = false;
   for (int i = 0; i < required.length; i++) {
    Integer current = enchants.get(required[i]);
@@ -157,7 +164,7 @@ public final class Procs {
  }
 
  public static void destroyerOfMatterTick(LivingEntity e) {
-  Fx.eff(e, MobEffects.DIG_SPEED, Fx.LONG, 255); Fx.eff(e, MobEffects.DAMAGE_BOOST, Fx.LONG, 255);
+  HeldWeaponEffects.grant(e, MobEffects.DIG_SPEED, 255, false); HeldWeaponEffects.grant(e, MobEffects.DAMAGE_BOOST, 255, false);
  }
 
  public static void ahi(LivingEntity t) {

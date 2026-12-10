@@ -15,7 +15,7 @@ import net.minecraftforge.network.simple.SimpleChannel;
 
 public final class Net {
  private Net() {}
- private static final String PROTOCOL = "1";
+ private static final String PROTOCOL = "2";
  public static SimpleChannel CHANNEL;
 
  public static void init() {
@@ -52,21 +52,26 @@ public final class Net {
  public static final class RedLightningMessage {
   public final double sx, sy, sz, tx, ty, tz;
   public final long seed;
+  public final boolean white;
   public RedLightningMessage(double sx, double sy, double sz, double tx, double ty, double tz, long seed) {
-   this.sx = sx; this.sy = sy; this.sz = sz; this.tx = tx; this.ty = ty; this.tz = tz; this.seed = seed;
+   this(sx, sy, sz, tx, ty, tz, seed, false);
+  }
+  public RedLightningMessage(double sx, double sy, double sz, double tx, double ty, double tz, long seed, boolean white) {
+   this.sx = sx; this.sy = sy; this.sz = sz; this.tx = tx; this.ty = ty; this.tz = tz; this.seed = seed; this.white = white;
   }
   public static void encode(RedLightningMessage m, FriendlyByteBuf buf) {
    buf.writeDouble(m.sx); buf.writeDouble(m.sy); buf.writeDouble(m.sz);
    buf.writeDouble(m.tx); buf.writeDouble(m.ty); buf.writeDouble(m.tz);
    buf.writeLong(m.seed);
+   buf.writeBoolean(m.white);
   }
   public static RedLightningMessage decode(FriendlyByteBuf buf) {
-   return new RedLightningMessage(buf.readDouble(), buf.readDouble(), buf.readDouble(), buf.readDouble(), buf.readDouble(), buf.readDouble(), buf.readLong());
+   return new RedLightningMessage(buf.readDouble(), buf.readDouble(), buf.readDouble(), buf.readDouble(), buf.readDouble(), buf.readDouble(), buf.readLong(), buf.readBoolean());
   }
   public static void handle(RedLightningMessage m, Supplier<NetworkEvent.Context> ctx) {
    NetworkEvent.Context c = ctx.get();
    c.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () ->
-     com.lord.waa.client.FinalChaoticRedLightningRenderer.add(m.sx, m.sy, m.sz, m.tx, m.ty, m.tz, m.seed)));
+     com.lord.waa.client.FinalChaoticRedLightningRenderer.add(m.sx, m.sy, m.sz, m.tx, m.ty, m.tz, m.seed, m.white)));
    c.setPacketHandled(true);
   }
  }

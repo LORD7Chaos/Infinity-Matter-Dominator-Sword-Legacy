@@ -9,6 +9,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -39,6 +40,7 @@ public final class GodMode {
  public void apply(LivingEntity e, ItemStack stack) {
   Level w = e.level();
   if (w.isClientSide()) return;
+  if (e instanceof Player player && HeldWeaponEffects.isTransitioning(player)) return;
   double x = e.getX(), y = e.getY(), z = e.getZ();
   Player p = e instanceof Player ? (Player) e : null;
   if (attributes && p != null) GodAttributes.apply(p, true);
@@ -51,22 +53,22 @@ public final class GodMode {
    Fx.particle(w, ParticleTypes.END_ROD, x, y, z, 6, 1, 1, 1, 0.3);
    Fx.particle(w, ParticleTypes.ENCHANT, x, y, z, 6, 1, 1, 1, 1.0);
   }
-  Fx.eff(e, MobEffects.MOVEMENT_SPEED, Fx.LONG, 6);
-  Fx.eff(e, MobEffects.JUMP, Fx.LONG, 6);
-  Fx.eff(e, MobEffects.DAMAGE_BOOST, Fx.LONG, 255);
-  Fx.eff(e, MobEffects.REGENERATION, Fx.LONG, 255);
-  Fx.eff(e, MobEffects.DAMAGE_RESISTANCE, Fx.LONG, 255);
-  Fx.eff(e, MobEffects.FIRE_RESISTANCE, Fx.LONG, 255);
-  Fx.eff(e, MobEffects.WATER_BREATHING, Fx.LONG, 255);
-  Fx.eff(e, MobEffects.NIGHT_VISION, Fx.LONG, 255);
-  Fx.eff(e, MobEffects.ABSORPTION, Fx.LONG, absorption);
-  Fx.eff(e, MobEffects.SATURATION, Fx.LONG, 255);
-  Fx.eff(e, MobEffects.LUCK, Fx.LONG, 255);
-  if (haste) Fx.eff(e, MobEffects.DIG_SPEED, Fx.LONG, 255);
-  Fx.eff(e, ModEffects.DIVINE_POWER.get(), Fx.LONG, 255);
-  if (evolved) Fx.eff(e, ModEffects.EVOLVED_POWER.get(), Fx.LONG, 255);
+  heldEffect(e, MobEffects.MOVEMENT_SPEED, 6);
+  heldEffect(e, MobEffects.JUMP, 6);
+  heldEffect(e, MobEffects.DAMAGE_BOOST, 255);
+  heldEffect(e, MobEffects.REGENERATION, 255);
+  heldEffect(e, MobEffects.DAMAGE_RESISTANCE, 255);
+  heldEffect(e, MobEffects.FIRE_RESISTANCE, 255);
+  heldEffect(e, MobEffects.WATER_BREATHING, 255);
+  heldEffect(e, MobEffects.NIGHT_VISION, 255);
+  heldEffect(e, MobEffects.ABSORPTION, absorption);
+  heldEffect(e, MobEffects.SATURATION, 255);
+  heldEffect(e, MobEffects.LUCK, 255);
+  if (haste) heldEffect(e, MobEffects.DIG_SPEED, 255);
+  heldEffect(e, ModEffects.DIVINE_POWER.get(), 255);
+  if (evolved) heldEffect(e, ModEffects.EVOLVED_POWER.get(), 255);
   if (p != null) {
-   Fx.abilities(p, true, true, true);
+   HeldWeaponEffects.abilities(p, true, true, true);
    if (WaaConfig.godModeSetsKeepInventory() && !w.getGameRules().getBoolean(GameRules.RULE_KEEPINVENTORY) && w instanceof ServerLevel) w.getGameRules().getRule(GameRules.RULE_KEEPINVENTORY).set(true, ((ServerLevel) w).getServer());
   }
   if (removes) {
@@ -86,6 +88,10 @@ public final class GodMode {
   }
   if (strip && stack != null && !stack.isEmpty() && stack.isEnchanted()) stripEnchantments(stack);
  }
+ private static void heldEffect(LivingEntity entity, MobEffect effect, int amplifier) {
+  HeldWeaponEffects.grant(entity, effect, amplifier, false);
+ }
+
  private static void stripEnchantments(ItemStack stack) {
   Map<Enchantment, Integer> m = EnchantmentHelper.getEnchantments(stack);
   boolean changed = false;

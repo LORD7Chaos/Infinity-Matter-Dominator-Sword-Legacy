@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "waa:item/chaotic_infinity_matter_dominator_sword"
+  }
+}

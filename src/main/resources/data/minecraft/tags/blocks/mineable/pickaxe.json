@@ -19,6 +19,9 @@
     "waa:ultimatecrystalblock",
     "waa:chaotic_dragon_ritual_stone",
     "waa:finallium_debris",
-    "waa:finallium_block"
+    "waa:finallium_block",
+    "waa:mini_black_hole_block",
+    "waa:black_hole_block",
+    "waa:big_black_hole_block"
   ]
 }

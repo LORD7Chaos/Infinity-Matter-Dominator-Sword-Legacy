@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ICI",
+    "GBG",
+    "IFI"
+  ],
+  "key": {
+    "B": {
+      "item": "waa:black_hole"
+    },
+    "C": {
+      "item": "waa:charged_i_m_dominator"
+    },
+    "F": {
+      "item": "waa:final_chaotic_matter_sword"
+    },
+    "G": {
+      "item": "waa:final_chaotic_matter_block"
+    },
+    "I": {
+      "item": "waa:final_chaotic_matter_ingot"
+    }
+  },
+  "result": {
+    "item": "waa:chaotic_infinity_matter_dominator_sword",
+    "count": 1
+  }
+}

@@ -203,5 +203,18 @@
   "itemGroup.tabchunibyo_ultimate_weapon": "Меч конца",
   "itemGroup.tabchunibyo_weapon_rifle": "Оружие-винтовки Тюнибё",
   "itemGroup.tabchunibyo_weapons": "Оружие Тюнибё",
-  "itemGroup.tabinfinity_matter_dominator_sword": "Меч-доминатор бесконечной материи"
+  "itemGroup.tabinfinity_matter_dominator_sword": "Меч-доминатор бесконечной материи",
+  "item.waa.mini_black_hole": "Мини-чёрная дыра",
+  "item.waa.black_hole": "Чёрная дыра",
+  "item.waa.big_black_hole": "Большая чёрная дыра",
+  "block.waa.mini_black_hole_block": "Блок мини-чёрных дыр",
+  "block.waa.black_hole_block": "Блок чёрных дыр",
+  "block.waa.big_black_hole_block": "Блок больших чёрных дыр",
+  "item.waa.chaotic_infinity_matter_dominator_sword": "Хаотический меч-доминатор бесконечной материи",
+  "item.waa.void_infinity_final_antimatter_black_hole_annihilator_rifle": "Void Infinity Final Antimatter Black Hole Annihilator Rifle",
+  "tooltip.waa.void_rifle.shot": "ПКМ: один выстрел — и поле боя превращается в личный конец света.",
+  "tooltip.waa.void_rifle.lightning": "Пустотная кара накрывает врагов так быстро, что понять случившееся они уже не успеют.",
+  "tooltip.waa.void_rifle.invulnerable": "Пока эта винтовка у тебя в руках, смерть теряет право даже смотреть в твою сторону.",
+  "tooltip.waa.void_rifle.buffs": "Она делает тебя бессмертным и осыпает владельца целой бурей безумно крутых эффектов.",
+  "tooltip.waa.void_rifle.buffs2": "Это уже не просто оружие — это личный режим бога, сжатый в форме винтовки."
 }

@@ -28,7 +28,7 @@ import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 public class WaaItem extends Item {
  private static final String CHAOTIC_ATTACK_SPEED_TAG = "WaaChaoticAttackSpeed";
  private static final String CHAOTIC_WAS_SELECTED_TAG = "WaaChaoticWasSelected";
- private static final Set<String> CUSTOM_RENDER = Set.of("charged_i_m_dominator", "chaotic_ingot", "final_chaotic_matter_ingot");
+ private static final Set<String> CUSTOM_RENDER = Set.of("charged_i_m_dominator", "chaotic_ingot", "final_chaotic_matter_ingot", "void_infinity_final_antimatter_black_hole_annihilator_rifle", "mini_black_hole", "black_hole", "big_black_hole", "chaotic_infinity_matter_dominator_sword");
  private final ItemSpec spec;
 
  public WaaItem(ItemSpec spec) {
@@ -53,7 +53,7 @@ public class WaaItem extends Item {
   ImmutableMultimap.Builder<Attribute, AttributeModifier> b = ImmutableMultimap.builder();
   b.putAll(base);
   if (spec.damage != 0) b.put(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_UUID, "Weapon modifier", spec.damage, AttributeModifier.Operation.ADDITION));
-  if ("final_chaotic_matter_sword".equals(spec.id)) {
+  if ("final_chaotic_matter_sword".equals(spec.id) || "chaotic_infinity_matter_dominator_sword".equals(spec.id)) {
    int speed = 1;
    CompoundTag tag = stack.getTag();
    if (tag != null && tag.contains(CHAOTIC_ATTACK_SPEED_TAG, 3)) speed = Math.max(1, Math.min(100, tag.getInt(CHAOTIC_ATTACK_SPEED_TAG)));
@@ -85,7 +85,7 @@ public class WaaItem extends Item {
  public void inventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected) {
   super.inventoryTick(stack, level, entity, slot, selected);
   if (level.isClientSide()) return;
-  if (entity instanceof Player && "final_chaotic_matter_sword".equals(spec.id)) {
+  if (entity instanceof Player && ("final_chaotic_matter_sword".equals(spec.id) || "chaotic_infinity_matter_dominator_sword".equals(spec.id))) {
    CompoundTag tag = stack.getOrCreateTag();
    if (selected) {
     if (!tag.getBoolean(CHAOTIC_WAS_SELECTED_TAG)) {

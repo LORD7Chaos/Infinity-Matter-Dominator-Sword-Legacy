@@ -7,6 +7,9 @@
     "waa:triple_compressed_chaos_block",
     "waa:chaotic_ingot_block",
     "waa:final_chaotic_matter_block",
-    "waa:chaotic_dragon_ritual_stone"
+    "waa:chaotic_dragon_ritual_stone",
+    "waa:mini_black_hole_block",
+    "waa:black_hole_block",
+    "waa:big_black_hole_block"
   ]
 }

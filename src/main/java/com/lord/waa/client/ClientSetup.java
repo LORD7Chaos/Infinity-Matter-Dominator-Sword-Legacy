@@ -10,6 +10,9 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
+import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.client.resources.model.ModelResourceLocation;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
@@ -34,7 +37,7 @@ public final class ClientSetup {
    GLFW.GLFW_KEY_U, GLFW.GLFW_KEY_Z, GLFW.GLFW_KEY_ENTER, GLFW.GLFW_KEY_N, GLFW.GLFW_KEY_V};
  private static final KeyMapping[] KEYS = new KeyMapping[10];
  private static final char[] RAINBOW_COLORS = {'c', '6', 'e', 'a', 'b', '9', 'd', '5'};
- private static final String[] BEWLR_IDS = {"charged_i_m_dominator", "chaotic_ingot", "final_chaotic_matter_ingot", "final_chaotic_matter_block"};
+ private static final String[] BEWLR_IDS = {"charged_i_m_dominator", "chaotic_ingot", "final_chaotic_matter_ingot", "final_chaotic_matter_block", "mini_black_hole", "black_hole", "big_black_hole", "void_infinity_final_antimatter_black_hole_annihilator_rifle", "chaotic_infinity_matter_dominator_sword"};
 
  @Mod.EventBusSubscriber(modid = Reference.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
  public static final class ModBus {
@@ -43,6 +46,20 @@ public final class ClientSetup {
    for (int i = 0; i < KEYS.length; i++) {
     KEYS[i] = new KeyMapping("key." + Reference.MOD_ID + "." + NAMES[i], CODES[i], "key.categories.waa");
     e.register(KEYS[i]);
+   }
+  }
+
+  @SubscribeEvent
+  public static void bakedModels(ModelEvent.ModifyBakingResult e) {
+   wrapWeapon(e, "void_infinity_final_antimatter_black_hole_annihilator_rifle", false);
+   wrapWeapon(e, "chaotic_infinity_matter_dominator_sword", true);
+  }
+
+  private static void wrapWeapon(ModelEvent.ModifyBakingResult event, String id, boolean guiOnly) {
+   ModelResourceLocation key = new ModelResourceLocation(new ResourceLocation(Reference.MOD_ID, id), "inventory");
+   BakedModel model = event.getModels().get(key);
+   if (model != null && !(model instanceof WeaponEffectsBakedModel)) {
+    event.getModels().put(key, new WeaponEffectsBakedModel(model, guiOnly));
    }
   }
 
@@ -84,7 +101,15 @@ public final class ClientSetup {
    for (Component line : lines) fixEnchantLevels(line);
    ItemStack stack = event.getItemStack();
    if (stack.isEmpty()) return;
-   if (stack.getItem() == ModItems.get("final_chaotic_matter_sword")) { chaoticSword(lines); return; }
+   if (stack.getItem() == ModItems.get("void_infinity_final_antimatter_black_hole_annihilator_rifle")) {
+    String[] keys = {"shot", "lightning", "invulnerable", "buffs", "buffs2"};
+    net.minecraft.ChatFormatting[] colors = {ChatFormatting.WHITE, ChatFormatting.GRAY, ChatFormatting.WHITE, ChatFormatting.DARK_GRAY, ChatFormatting.GRAY};
+    for (int i = 0; i < keys.length; i++) lines.add(i + 1, Component.translatable("tooltip.waa.void_rifle." + keys[i]).withStyle(colors[i]));
+    return;
+   }
+   if (stack.getItem() == ModItems.get("final_chaotic_matter_sword") || stack.getItem() == ModItems.get("chaotic_infinity_matter_dominator_sword")) {
+    chaoticSword(lines, stack.getItem() == ModItems.get("chaotic_infinity_matter_dominator_sword")); return;
+   }
    if (stack.getItem() != ModItems.get("charged_i_m_dominator")) return;
 
    String title = ChatFormatting.stripFormatting(I18n.get("item.waa.charged_i_m_dominator"));
@@ -126,9 +151,9 @@ public final class ClientSetup {
 
  private static boolean isMainHandLine(Component line, String mainHand) { return line.getString().trim().equals(mainHand.trim()); }
 
- private static void chaoticSword(List<Component> lines) {
-  String title = ChatFormatting.stripFormatting(I18n.get("item.waa.final_chaotic_matter_sword"));
-  lines.set(0, Component.literal(title).withStyle(ChatFormatting.DARK_RED));
+ private static void chaoticSword(List<Component> lines, boolean combined) {
+  String title = ChatFormatting.stripFormatting(I18n.get(combined ? "item.waa.chaotic_infinity_matter_dominator_sword" : "item.waa.final_chaotic_matter_sword"));
+  lines.set(0, combined ? Component.literal(rainbow(title)) : Component.literal(title).withStyle(ChatFormatting.DARK_RED));
   String damage = I18n.get("attribute.name.generic.attack_damage");
   String speed = I18n.get("attribute.name.generic.attack_speed");
   String mainHand = I18n.get("item.modifiers.mainhand");

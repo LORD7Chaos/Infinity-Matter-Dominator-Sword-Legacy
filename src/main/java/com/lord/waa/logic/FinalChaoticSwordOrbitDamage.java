@@ -41,7 +41,7 @@ public final class FinalChaoticSwordOrbitDamage {
   if (!(source instanceof Player) || event.getSource().getDirectEntity() != source) return;
   Player player = (Player) source;
   Item sword = ModItems.get("final_chaotic_matter_sword");
-  if (sword == null || player.getMainHandItem().getItem() != sword) return;
+  if (sword == null || (player.getMainHandItem().getItem() != sword && player.getMainHandItem().getItem() != ModItems.get("chaotic_infinity_matter_dominator_sword"))) return;
   event.setAmount(randomDamage(player.level()));
  }
 
@@ -51,13 +51,16 @@ public final class FinalChaoticSwordOrbitDamage {
   Player player = event.player;
   if (!player.isAlive() || player.isSpectator()) return;
   Item sword = ModItems.get("final_chaotic_matter_sword");
-  if (sword == null || (player.getMainHandItem().getItem() != sword && player.getOffhandItem().getItem() != sword)) return;
+  Item merged = ModItems.get("chaotic_infinity_matter_dominator_sword");
+  boolean advanced = player.getMainHandItem().getItem() == merged || player.getOffhandItem().getItem() == merged;
+  if (sword == null || (!advanced && player.getMainHandItem().getItem() != sword && player.getOffhandItem().getItem() != sword)) return;
+  int count = advanced ? 6 : 3;
 
   double time = player.tickCount;
   long worldTime = player.level().getGameTime();
   DamageSource source = player.level().damageSources().playerAttack(player);
-  for (int i = 0; i < 3; i++) {
-   double angle = time * SPIN_SPEED + i * FULL_TURN / 3.0D;
+  for (int i = 0; i < count; i++) {
+   double angle = time * SPIN_SPEED + i * FULL_TURN / count;
    double x = player.getX() + Math.cos(angle) * RADIUS;
    double y = player.getY() + 1.12D + Math.sin(time * 0.085D + i * 2.2D) * 0.12D;
    double z = player.getZ() + Math.sin(angle) * RADIUS;

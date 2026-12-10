@@ -38,7 +38,7 @@ public final class FinalChaoticRedLightning {
   if (event.getLevel().isClientSide()) return;
   Item sword = ModItems.get("final_chaotic_matter_sword");
   ItemStack stack = event.getItemStack();
-  if (sword != null && !stack.isEmpty() && stack.getItem() == sword) cast(event.getLevel(), event.getEntity(), stack);
+  if (sword != null && !stack.isEmpty() && (stack.getItem() == sword || stack.getItem() == ModItems.get("chaotic_infinity_matter_dominator_sword"))) cast(event.getLevel(), event.getEntity(), stack);
  }
 
  private static boolean isEnemy(LivingEntity target, Player player) {
@@ -65,7 +65,11 @@ public final class FinalChaoticRedLightning {
  public static void cast(Level world, Player player, ItemStack held) {
   if (world.isClientSide() || !player.isAlive() || player.isSpectator()) return;
   Item sword = ModItems.get("final_chaotic_matter_sword");
-  if (sword == null || held.isEmpty() || held.getItem() != sword || player.getCooldowns().isOnCooldown(sword)) return;
+  if (held.isEmpty()) return;
+  Item used = held.getItem();
+  if (used != sword && used != ModItems.get("chaotic_infinity_matter_dominator_sword")) return;
+  if (player.getCooldowns().isOnCooldown(used)) return;
+  boolean white = used == ModItems.get("chaotic_infinity_matter_dominator_sword");
 
   AABB searchBox = player.getBoundingBox().inflate(RADIUS);
   List<LivingEntity> nearby = world.getEntitiesOfClass(LivingEntity.class, searchBox);
@@ -76,7 +80,7 @@ public final class FinalChaoticRedLightning {
   for (LivingEntity target : nearby) {
    if (target == player || !target.isAlive() || !isEnemy(target, player) || !withinRange(player, target)) continue;
    double tx = target.getX(), ty = target.getY() + target.getBbHeight() * 0.65D, tz = target.getZ();
-   broadcast(world, player, new Net.RedLightningMessage(start.x, start.y, start.z, tx, ty, tz, world.random.nextLong()));
+   broadcast(world, player, new Net.RedLightningMessage(start.x, start.y, start.z, tx, ty, tz, world.random.nextLong(), white));
    for (int i = 0; i < BOLTS_PER_TARGET && target.isAlive(); i++) {
     target.invulnerableTime = 0;
     DamageSource damage = world.damageSources().playerAttack(player);
@@ -93,10 +97,10 @@ public final class FinalChaoticRedLightning {
 
   if (found == 0) {
    Vec3 end = start.add(look.x * 4.0D, look.y * 4.0D, look.z * 4.0D);
-   broadcast(world, player, new Net.RedLightningMessage(start.x, start.y, start.z, end.x, end.y, end.z, world.random.nextLong()));
+   broadcast(world, player, new Net.RedLightningMessage(start.x, start.y, start.z, end.x, end.y, end.z, world.random.nextLong(), white));
   }
 
-  player.getCooldowns().addCooldown(sword, COOLDOWN_TICKS);
+  player.getCooldowns().addCooldown(used, COOLDOWN_TICKS);
   world.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.PLAYERS, found > 0 ? 0.65F : 0.2F, 1.55F);
  }
 }
