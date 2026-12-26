@@ -8,6 +8,9 @@ import com.lord.waa.compat.BigVoucherEmcCompat;
 import com.lord.waa.config.WaaConfig;
 import com.lord.waa.entity.EntityWaaArrow;
 import com.lord.waa.entity.EntityChaoticDragon;
+import com.lord.waa.entity.EntityNakroth;
+import com.lord.waa.entity.EntityNakrothArrow;
+import com.lord.waa.entity.EntityNakrothPowerful;
 import com.lord.waa.network.Net;
 import com.lord.waa.registry.ModBlocks;
 import com.lord.waa.registry.ModItems;
@@ -35,6 +38,9 @@ public class WaaMod {
   Net.init();
   EntityRegistry.registerModEntity(new ResourceLocation(Reference.MOD_ID, "projectile"), EntityWaaArrow.class, "waa_projectile", 0, this, 128, 1, true);
   EntityRegistry.registerModEntity(new ResourceLocation(Reference.MOD_ID, "chaotic_dragon"), EntityChaoticDragon.class, "chaotic_dragon", 1, this, 256, 1, true);
+  EntityRegistry.registerModEntity(new ResourceLocation(Reference.MOD_ID, "nakroth"), EntityNakroth.class, "waa.nakroth", 2, this, 128, 1, true);
+  EntityRegistry.registerModEntity(new ResourceLocation(Reference.MOD_ID, "nakroth_powerful"), EntityNakrothPowerful.class, "waa.nakroth_powerful", 3, this, 128, 1, true);
+  EntityRegistry.registerModEntity(new ResourceLocation(Reference.MOD_ID, "nakroth_arrow"), EntityNakrothArrow.class, "waa.nakroth_arrow", 4, this, 64, 1, true);
   if (event.getSide() == Side.CLIENT) ClientSetup.registerKeys();
  }
 

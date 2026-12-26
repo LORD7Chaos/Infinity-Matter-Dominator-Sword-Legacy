@@ -3,6 +3,8 @@ package com.lord.waa.client;
 import com.lord.waa.Reference;
 import com.lord.waa.entity.EntityWaaArrow;
 import com.lord.waa.entity.EntityChaoticDragon;
+import com.lord.waa.entity.EntityNakroth;
+import com.lord.waa.entity.EntityNakrothArrow;
 import com.lord.waa.logic.KeyActions;
 import com.lord.waa.network.Net;
 import net.minecraft.client.Minecraft;
@@ -85,6 +87,69 @@ public final class ClientSetup {
   return out.append(TextFormatting.RESET).toString();
  }
 
+ private static String plain(String line) {
+  String text = TextFormatting.getTextWithoutFormattingCodes(line);
+  return text == null ? "" : text.trim().toLowerCase(java.util.Locale.ROOT);
+ }
+
+ private static boolean mentions(String plain, String attributeKey, String english) {
+  return plain.contains(english) || plain.contains(net.minecraft.client.resources.I18n.format(attributeKey).toLowerCase(java.util.Locale.ROOT));
+ }
+
+ private static boolean isMainHandHeader(String plain) {
+  return "when in main hand:".equals(plain) || plain.equals(plain(net.minecraft.client.resources.I18n.format("item.modifiers.mainhand")));
+ }
+
+ private static void removeAttackSpeed(List<String> lines) {
+  for (int i = lines.size() - 1; i > 0; i--) {
+   if (mentions(plain(lines.get(i)), "attribute.name.generic.attackSpeed", "attack speed")) lines.remove(i);
+  }
+  for (int i = lines.size() - 1; i > 0; i--) {
+   if (isMainHandHeader(plain(lines.get(i))) && (i + 1 >= lines.size() || plain(lines.get(i + 1)).isEmpty())) lines.remove(i);
+  }
+ }
+
+ private static void describeTierDamage(net.minecraft.item.ItemStack stack, List<String> lines, long trillions) {
+  for (int i = lines.size() - 1; i > 0; i--) {
+   String text = plain(lines.get(i));
+   if (isMainHandHeader(text) || mentions(text, "attribute.name.generic.attackDamage", "attack damage")) lines.remove(i);
+  }
+  int index = lines.size();
+  boolean dominator = false;
+  net.minecraft.nbt.NBTTagCompound display = stack.getSubCompound("display");
+  if (display != null && display.hasKey("Lore", 9)) {
+   net.minecraft.nbt.NBTTagList lore = display.getTagList("Lore", 8);
+   for (int l = lore.tagCount() - 1; l >= 0 && index == lines.size(); l--) {
+    String wanted = plain(lore.getStringTagAt(l));
+    if (wanted.isEmpty()) continue;
+    for (int i = lines.size() - 1; i > 0; i--) {
+     if (plain(lines.get(i)).equals(wanted)) { index = i + 1; break; }
+    }
+   }
+   dominator = lore.tagCount() > 0 && lore.getStringTagAt(0).contains("Dominator Power");
+  }
+  String label = net.minecraft.client.resources.I18n.format("tooltip.waa.tier_damage");
+  String amount = damageAmount(trillions);
+  lines.add(index, dominator
+      ? "\u00A74\u00A7l" + label + "\u00A7r\u00A77 \u00A7r\u00A7f\u00A7l\u00A7o" + amount
+      : "\u00A77" + label.toUpperCase(java.util.Locale.ROOT) + " \u00A7r\u00A74\u00A7l" + amount.toUpperCase(java.util.Locale.ROOT));
+ }
+
+ private static String damageAmount(long trillions) {
+  double value = trillions;
+  int power = 12;
+  while (value >= 1000.0D) { value /= 1000.0D; power += 3; }
+  long whole = (long) value;
+  String form;
+  if (value != whole) form = "few";
+  else if (whole % 10 == 1 && whole % 100 != 11) form = "one";
+  else if (whole % 10 >= 2 && whole % 10 <= 4 && (whole % 100 < 12 || whole % 100 > 14)) form = "few";
+  else form = "many";
+  String number = value == whole ? Long.toString(whole)
+      : Double.toString(value).replace(".", net.minecraft.client.resources.I18n.format("tooltip.waa.decimal"));
+  return number + " " + net.minecraft.client.resources.I18n.format("tooltip.waa.unit." + power + "." + form);
+ }
+
  @SubscribeEvent
  public static void onItemTooltip(ItemTooltipEvent event) {
   List<String> lines = event.getToolTip();
@@ -92,6 +157,13 @@ public final class ClientSetup {
   for (int i = 0; i < lines.size(); i++) lines.set(i, fixEnchantLevels(lines.get(i)));
 
   if (event.getItemStack().isEmpty()) return;
+  net.minecraft.util.ResourceLocation registry = event.getItemStack().getItem().getRegistryName();
+  if (registry != null && "waa".equals(registry.getNamespace())) removeAttackSpeed(lines);
+  long trillions = com.lord.waa.logic.TierDamage.trillions(event.getItemStack());
+  if (trillions > 0L) {
+   describeTierDamage(event.getItemStack(), lines, trillions);
+   return;
+  }
   if (event.getItemStack().getItem() == ModItems.get("final_chaotic_matter_sword")) {
    String title = net.minecraft.client.resources.I18n.format("item.waa.final_chaotic_matter_sword.name");
    lines.set(0, TextFormatting.DARK_RED + TextFormatting.getTextWithoutFormattingCodes(title));
@@ -119,13 +191,11 @@ public final class ClientSetup {
    if (mainHandIndex > 0 && lines.get(mainHandIndex - 1).isEmpty()) descriptionIndex--;
    lines.add(descriptionIndex++, net.minecraft.client.resources.I18n.format("tooltip.waa.final_chaotic_matter_sword.flavor"));
    lines.add(descriptionIndex++, net.minecraft.client.resources.I18n.format("tooltip.waa.final_chaotic_matter_sword.damage_info"));
-   lines.add(descriptionIndex++, net.minecraft.client.resources.I18n.format("tooltip.waa.final_chaotic_matter_sword.speed_info"));
-   if (descriptionIndex == mainHandIndex + 3) lines.add(descriptionIndex, "");
+   if (descriptionIndex == mainHandIndex + 2) lines.add(descriptionIndex, "");
    for (int i = 0; i < lines.size(); i++) {
     String plain = TextFormatting.getTextWithoutFormattingCodes(lines.get(i));
     if (plain != null && plain.trim().equals(mainHand.trim())) {
-     lines.add(i + 1, net.minecraft.client.resources.I18n.format("tooltip.waa.final_chaotic_matter_sword.speed"));
-     lines.add(i + 2, net.minecraft.client.resources.I18n.format("tooltip.waa.final_chaotic_matter_sword.damage"));
+     lines.add(i + 1, net.minecraft.client.resources.I18n.format("tooltip.waa.final_chaotic_matter_sword.damage"));
      break;
     }
    }
@@ -215,6 +285,14 @@ public final class ClientSetup {
   }
   RenderingRegistry.registerEntityRenderingHandler(EntityChaoticDragon.class, new IRenderFactory<EntityChaoticDragon>() {
    @Override public Render<? super EntityChaoticDragon> createRenderFor(RenderManager manager) { return new RenderChaoticDragon(manager); }
+  });
+  RenderingRegistry.registerEntityRenderingHandler(EntityNakroth.class, new IRenderFactory<EntityNakroth>() {
+   @Override public Render<? super EntityNakroth> createRenderFor(RenderManager manager) { return new RenderNakroth(manager); }
+  });
+  RenderingRegistry.registerEntityRenderingHandler(EntityNakrothArrow.class, new IRenderFactory<EntityNakrothArrow>() {
+   @Override public Render<? super EntityNakrothArrow> createRenderFor(RenderManager manager) {
+    return new net.minecraft.client.renderer.entity.RenderSnowball<EntityNakrothArrow>(manager, ModItems.get("nakroth_orb"), Minecraft.getMinecraft().getRenderItem());
+   }
   });
   RenderingRegistry.registerEntityRenderingHandler(EntityWaaArrow.class, new IRenderFactory<EntityWaaArrow>() {
    @Override public Render<? super EntityWaaArrow> createRenderFor(RenderManager manager) { return new RenderWaaArrow(manager); }

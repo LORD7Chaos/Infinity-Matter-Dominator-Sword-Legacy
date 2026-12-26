@@ -38,5 +38,17 @@ public final class ModItems {
   ITEMS.put("infinity_matter_apple", new WaaFood());
   Finallium.createItems(ITEMS);
   MACompat.createSeedsAndEssence();
+  nakroth("nakroth_summoner", new com.lord.waa.item.NakrothSummoner(false)).setCreativeTab(ModTabs.TABS[3]);
+  nakroth("nakroth_summoner_powerful", new com.lord.waa.item.NakrothSummoner(true)).setCreativeTab(ModTabs.TABS[3]);
+  nakroth("black_dragon_heart", new Item()).setCreativeTab(ModTabs.TABS[3]);
+  nakroth("nakroth_blade", new Item());
+  nakroth("nakroth_orb", new Item());
+ }
+
+ private static Item nakroth(String id, Item item) {
+  item.setRegistryName(com.lord.waa.Reference.MOD_ID, id);
+  item.setTranslationKey(com.lord.waa.Reference.MOD_ID + "." + id);
+  ITEMS.put(id, item);
+  return item;
  }
 }

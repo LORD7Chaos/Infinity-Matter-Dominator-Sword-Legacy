@@ -31,7 +31,7 @@ public final class Procs {
  public static void potionStart(String id, EntityLivingBase e) { potion(id, e, true); }
  public static void potionTick(String id, EntityLivingBase e) { potion(id, e, false); }
  private static void potion(String id, EntityLivingBase e, boolean start) {
-  if (e.world.isRemote) return;
+  if (e.world.isRemote || e.getHealth() <= 0.0F) return;
   if (e instanceof EntityPlayer && HeldWeaponEffects.isTransitioning((EntityPlayer) e)) return;
   switch (id) {
    case "chaotic_wither": e.attackEntityFrom(net.minecraft.util.DamageSource.OUT_OF_WORLD, start ? 1000.0F : 100.0F); break;
@@ -51,6 +51,7 @@ public final class Procs {
  }
 
  public static void infinityBodyTick(EntityLivingBase e) {
+  if (e.getHealth() <= 0.0F) return;
   if (e instanceof EntityPlayer) GodAttributes.apply((EntityPlayer) e, false);
   e.setHealth(1000.0F);
  }

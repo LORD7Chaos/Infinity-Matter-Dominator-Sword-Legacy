@@ -1,6 +1,9 @@
 package com.lord.waa.entity;
 
+import com.lord.waa.registry.ModItems;
 import java.lang.reflect.Field;
+import net.minecraft.entity.item.EntityItem;
+import net.minecraft.item.ItemStack;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.attributes.RangedAttribute;
 import net.minecraftforge.fml.common.ObfuscationReflectionHelper;
@@ -19,6 +22,16 @@ public class EntityChaoticDragon extends EntityDragon {
  private final BossInfoServer bossInfo = new BossInfoServer(
      new TextComponentTranslation("entity.waa.chaotic_dragon.name"),
      BossInfo.Color.RED, BossInfo.Overlay.PROGRESS);
+ private boolean heartDropped;
+
+ private void dropHeart() {
+  heartDropped = true;
+  if (ModItems.get("black_dragon_heart") == null) return;
+  EntityItem heart = this.entityDropItem(new ItemStack(ModItems.get("black_dragon_heart")), 1.0F);
+  if (heart == null) return;
+  heart.setNoDespawn();
+  heart.setEntityInvulnerable(true);
+ }
 
  public EntityChaoticDragon(World world) {
   super(world);
@@ -80,6 +93,7 @@ public class EntityChaoticDragon extends EntityDragon {
  @Override
  public void setDead() {
   if (bossInfo != null) bossInfo.setVisible(false);
+  if (!this.world.isRemote && !this.isDead && !heartDropped) dropHeart();
   super.setDead();
  }
 }

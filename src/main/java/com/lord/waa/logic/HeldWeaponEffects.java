@@ -46,8 +46,6 @@ public final class HeldWeaponEffects {
   Owned owned = state.effects.get(potion);
   PotionEffect current = player.getActivePotionEffect(potion);
   if (owned == null) {
-   // Old versions of these weapons granted 1,000,000-tick buffs.
-   // Claim old matching buffs when a WAA weapon is actually equipped, so they no longer linger.
    boolean isDivine = "waa:divine_power".equals(String.valueOf(potion.getRegistryName()));
    boolean oldWaaBuff = current != null && current.getAmplifier() == amplifier
        && current.getDuration() >= 50000 && current.getIsAmbient() == ambient
@@ -78,12 +76,13 @@ public final class HeldWeaponEffects {
   if (state.legacyDetected && !player.capabilities.isCreativeMode && !player.isSpectator()) {
    if (allowFlying && player.capabilities.allowFlying) state.flight = true;
    if (allowEdit && player.capabilities.allowEdit) state.edit = true;
-   if (disableDamage && player.capabilities.disableDamage) state.invulnerable = true;
   }
   if (allowFlying && !player.capabilities.allowFlying) { state.flight = true; player.capabilities.allowFlying = true; changed = true; }
   if (allowEdit && !player.capabilities.allowEdit) { state.edit = true; player.capabilities.allowEdit = true; changed = true; }
-  if (disableDamage && !player.capabilities.disableDamage) { state.invulnerable = true; player.capabilities.disableDamage = true; changed = true; }
-  // Ability updates are sent only when one of the values changes.
+  if (disableDamage) {
+   state.invulnerable = true;
+   changed |= GodProtection.keepTargetable(player);
+  }
   if (changed) player.sendPlayerAbilities();
  }
 
@@ -96,7 +95,6 @@ public final class HeldWeaponEffects {
     changed = true;
    }
    if (state.edit && player.capabilities.allowEdit) { player.capabilities.allowEdit = false; changed = true; }
-   if (state.invulnerable && player.capabilities.disableDamage) { player.capabilities.disableDamage = false; changed = true; }
   }
   if (changed) player.sendPlayerAbilities();
  }
@@ -130,6 +128,11 @@ public final class HeldWeaponEffects {
    restoreAbilities(player, state);
    STATES.remove(player.getUniqueID());
   }
+ }
+
+ public static boolean isInvulnerable(EntityPlayer player) {
+  State state = STATES.get(player.getUniqueID());
+  return state != null && state.invulnerable && ItemHooks.isBuffWeaponHeld(player);
  }
 
  public static boolean isTransitioning(EntityPlayer player) {

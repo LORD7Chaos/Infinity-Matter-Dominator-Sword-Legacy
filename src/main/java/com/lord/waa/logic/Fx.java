@@ -106,7 +106,10 @@ public final class Fx {
   boolean changed = false;
   if (allowFlying && !p.capabilities.allowFlying) { p.capabilities.allowFlying = true; changed = true; }
   if (allowEdit && !p.capabilities.allowEdit) { p.capabilities.allowEdit = true; changed = true; }
-  if (disableDamage && !p.capabilities.disableDamage) { p.capabilities.disableDamage = true; changed = true; }
+  if (disableDamage) {
+   p.getEntityData().setBoolean(GodProtection.TAG, true);
+   changed |= GodProtection.keepTargetable(p);
+  }
   if (changed) p.sendPlayerAbilities();
  }
  public static void setBase(EntityLivingBase e, net.minecraft.entity.ai.attributes.IAttribute a, double v) {

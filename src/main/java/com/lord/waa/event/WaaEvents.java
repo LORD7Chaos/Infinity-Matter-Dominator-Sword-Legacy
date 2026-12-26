@@ -33,6 +33,8 @@ public final class WaaEvents {
    return;
   }
   if (v.isPotionActive(ModPotions.EVOLVED_POWER)) Procs.evolvedPowerAttacked(v);
+  if (v instanceof EntityPlayer && !event.getSource().canHarmInCreative()
+      && com.lord.waa.logic.GodProtection.isProtected((EntityPlayer) v)) event.setCanceled(true);
  }
 
  @SubscribeEvent(priority = EventPriority.HIGHEST)
