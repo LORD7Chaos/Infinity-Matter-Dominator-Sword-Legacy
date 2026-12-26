@@ -26,12 +26,15 @@ import net.minecraftforge.fml.common.Mod;
 public final class WaaEvents {
  private WaaEvents() {}
 
- @SubscribeEvent
+ @SubscribeEvent(priority = EventPriority.HIGHEST)
  public static void onAttacked(LivingAttackEvent event) {
   LivingEntity v = event.getEntity();
   if (v.level().isClientSide()) return;
   if (VoidRiflePower.isHeld(v)) { event.setCanceled(true); return; }
   if (v.hasEffect(ModEffects.EVOLVED_POWER.get())) Procs.evolvedPowerAttacked(v);
+  // Same exceptions as creative mode: the void and /kill still work.
+  if (v instanceof Player player && !event.getSource().is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)
+      && com.lord.waa.logic.GodProtection.isProtected(player)) event.setCanceled(true);
  }
 
  @SubscribeEvent(priority = EventPriority.LOW)

@@ -72,7 +72,6 @@ public final class HeldWeaponEffects {
   if (state.legacyDetected && !player.isCreative() && !player.isSpectator()) {
    if (allowFlight && player.getAbilities().mayfly) state.flyingGranted = true;
    if (allowEdit && player.getAbilities().mayBuild) state.editGranted = true;
-   if (immune && player.getAbilities().invulnerable) state.immunityGranted = true;
   }
   if (allowFlight && !player.getAbilities().mayfly) {
    player.getAbilities().mayfly = true;
@@ -84,10 +83,9 @@ public final class HeldWeaponEffects {
    state.editGranted = true;
    changed = true;
   }
-  if (immune && !player.getAbilities().invulnerable) {
-   player.getAbilities().invulnerable = true;
+  if (immune) {
    state.immunityGranted = true;
-   changed = true;
+   changed |= GodProtection.keepTargetable(player);
   }
   if (changed) player.onUpdateAbilities();
  }
@@ -113,7 +111,6 @@ public final class HeldWeaponEffects {
     changed = true;
    }
    if (state.editGranted) { player.getAbilities().mayBuild = false; changed = true; }
-   if (state.immunityGranted) { player.getAbilities().invulnerable = false; changed = true; }
    if (changed) player.onUpdateAbilities();
   }
  }
@@ -134,6 +131,11 @@ public final class HeldWeaponEffects {
    restoreAbilities(player, state);
    STATES.remove(player.getUUID());
   }
+ }
+
+ public static boolean isInvulnerable(Player player) {
+  State state = STATES.get(player.getUUID());
+  return state != null && state.immunityGranted && ItemHooks.isBuffWeaponHeld(player);
  }
 
  public static boolean isTransitioning(Player player) {

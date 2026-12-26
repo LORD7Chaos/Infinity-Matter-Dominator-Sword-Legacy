@@ -123,7 +123,10 @@ public final class Fx {
   boolean changed = false;
   if (allowFlying && !p.getAbilities().mayfly) { p.getAbilities().mayfly = true; changed = true; }
   if (allowEdit && !p.getAbilities().mayBuild) { p.getAbilities().mayBuild = true; changed = true; }
-  if (disableDamage && !p.getAbilities().invulnerable) { p.getAbilities().invulnerable = true; changed = true; }
+  if (disableDamage) {
+   p.getPersistentData().putBoolean(GodProtection.TAG, true);
+   changed |= GodProtection.keepTargetable(p);
+  }
   if (changed) p.onUpdateAbilities();
  }
 }

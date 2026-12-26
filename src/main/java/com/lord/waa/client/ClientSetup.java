@@ -67,6 +67,14 @@ public final class ClientSetup {
   public static void renderers(EntityRenderersEvent.RegisterRenderers e) {
    e.registerEntityRenderer(ModEntities.ARROW.get(), ThrownItemRenderer::new);
    e.registerEntityRenderer(ModEntities.CHAOTIC_DRAGON.get(), RenderChaoticDragon::new);
+   e.registerEntityRenderer(ModEntities.NAKROTH.get(), RenderNakroth::new);
+   e.registerEntityRenderer(ModEntities.NAKROTH_POWERFUL.get(), RenderNakroth::new);
+   e.registerEntityRenderer(ModEntities.NAKROTH_ORB.get(), ThrownItemRenderer::new);
+  }
+
+  @SubscribeEvent
+  public static void layers(EntityRenderersEvent.RegisterLayerDefinitions e) {
+   e.registerLayerDefinition(RenderNakroth.LAYER, RenderNakroth::createLayer);
   }
 
   @SubscribeEvent
@@ -101,6 +109,13 @@ public final class ClientSetup {
    for (Component line : lines) fixEnchantLevels(line);
    ItemStack stack = event.getItemStack();
    if (stack.isEmpty()) return;
+   net.minecraft.resources.ResourceLocation registry = net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(stack.getItem());
+   if (registry != null && Reference.MOD_ID.equals(registry.getNamespace())) removeAttackSpeed(lines);
+   long trillions = com.lord.waa.logic.TierDamage.trillions(stack);
+   if (trillions > 0L) {
+    describeTierDamage(stack, lines, trillions);
+    return;
+   }
    if (stack.getItem() == ModItems.get("void_infinity_final_antimatter_black_hole_annihilator_rifle")) {
     String[] keys = {"shot", "lightning", "invulnerable", "buffs", "buffs2"};
     net.minecraft.ChatFormatting[] colors = {ChatFormatting.WHITE, ChatFormatting.GRAY, ChatFormatting.WHITE, ChatFormatting.DARK_GRAY, ChatFormatting.GRAY};
@@ -149,6 +164,74 @@ public final class ClientSetup {
   return result.append(ChatFormatting.RESET).toString();
  }
 
+ private static String plain(String text) {
+  String stripped = ChatFormatting.stripFormatting(text);
+  return stripped == null ? "" : stripped.trim().toLowerCase(java.util.Locale.ROOT);
+ }
+
+ private static String plain(Component line) { return plain(line.getString()); }
+
+ private static boolean mentions(String plain, String attributeKey, String english) {
+  return plain.contains(english) || plain.contains(I18n.get(attributeKey).toLowerCase(java.util.Locale.ROOT));
+ }
+
+ private static boolean isMainHandHeader(String plain) {
+  return "when in main hand:".equals(plain) || plain.equals(plain(I18n.get("item.modifiers.mainhand")));
+ }
+
+ /** Drops attack speed from both the vanilla attribute block and the hand-written lore. */
+ private static void removeAttackSpeed(List<Component> lines) {
+  for (int i = lines.size() - 1; i > 0; i--) {
+   if (mentions(plain(lines.get(i)), "attribute.name.generic.attack_speed", "attack speed")) lines.remove(i);
+  }
+  for (int i = lines.size() - 1; i > 0; i--) {
+   if (isMainHandHeader(plain(lines.get(i))) && (i + 1 >= lines.size() || plain(lines.get(i + 1)).isEmpty())) lines.remove(i);
+  }
+ }
+
+ /** Writes the real hit damage in the same style as the weapon's lore of powers. */
+ private static void describeTierDamage(ItemStack stack, List<Component> lines, long trillions) {
+  for (int i = lines.size() - 1; i > 0; i--) {
+   String text = plain(lines.get(i));
+   if (isMainHandHeader(text) || mentions(text, "attribute.name.generic.attack_damage", "attack damage")) lines.remove(i);
+  }
+  int index = lines.size();
+  boolean dominator = false;
+  net.minecraft.nbt.CompoundTag display = stack.getTagElement("display");
+  if (display != null && display.contains("Lore", 9)) {
+   net.minecraft.nbt.ListTag lore = display.getList("Lore", 8);
+   for (int l = lore.size() - 1; l >= 0 && index == lines.size(); l--) {
+    Component line = Component.Serializer.fromJson(lore.getString(l));
+    if (line == null || plain(line).isEmpty()) continue;
+    for (int i = lines.size() - 1; i > 0; i--) {
+     if (plain(lines.get(i)).equals(plain(line))) { index = i + 1; break; }
+    }
+   }
+   dominator = !lore.isEmpty() && lore.getString(0).contains("Dominator Power");
+  }
+  String label = I18n.get("tooltip.waa.tier_damage");
+  String amount = damageAmount(trillions);
+  lines.add(index, Component.literal(dominator
+      ? "\u00A74\u00A7l" + label + "\u00A7r\u00A77 \u00A7r\u00A7f\u00A7l\u00A7o" + amount
+      : "\u00A77" + label.toUpperCase(java.util.Locale.ROOT) + " \u00A7r\u00A74\u00A7l" + amount.toUpperCase(java.util.Locale.ROOT)));
+ }
+
+ /** 2500 trillion reads as "2,5 quadrillion", with the Russian plural forms from the lang file. */
+ private static String damageAmount(long trillions) {
+  double value = trillions;
+  int power = 12;
+  while (value >= 1000.0D) { value /= 1000.0D; power += 3; }
+  long whole = (long) value;
+  String form;
+  if (value != whole) form = "few";
+  else if (whole % 10 == 1 && whole % 100 != 11) form = "one";
+  else if (whole % 10 >= 2 && whole % 10 <= 4 && (whole % 100 < 12 || whole % 100 > 14)) form = "few";
+  else form = "many";
+  String number = value == whole ? Long.toString(whole)
+      : Double.toString(value).replace(".", I18n.get("tooltip.waa.decimal"));
+  return number + " " + I18n.get("tooltip.waa.unit." + power + "." + form);
+ }
+
  private static boolean isMainHandLine(Component line, String mainHand) { return line.getString().trim().equals(mainHand.trim()); }
 
  private static void chaoticSword(List<Component> lines, boolean combined) {
@@ -172,12 +255,10 @@ public final class ClientSetup {
   if (mainHandIndex > 0 && lines.get(mainHandIndex - 1).getString().isEmpty()) descriptionIndex--;
   lines.add(descriptionIndex++, Component.literal(I18n.get("tooltip.waa.final_chaotic_matter_sword.flavor")));
   lines.add(descriptionIndex++, Component.literal(I18n.get("tooltip.waa.final_chaotic_matter_sword.damage_info")));
-  lines.add(descriptionIndex++, Component.literal(I18n.get("tooltip.waa.final_chaotic_matter_sword.speed_info")));
-  if (descriptionIndex == mainHandIndex + 3) lines.add(descriptionIndex, Component.empty());
+  if (descriptionIndex == mainHandIndex + 2) lines.add(descriptionIndex, Component.empty());
   for (int i = 0; i < lines.size(); i++) {
    if (isMainHandLine(lines.get(i), mainHand)) {
-    lines.add(i + 1, Component.literal(I18n.get("tooltip.waa.final_chaotic_matter_sword.speed")));
-    lines.add(i + 2, Component.literal(I18n.get("tooltip.waa.final_chaotic_matter_sword.damage")));
+    lines.add(i + 1, Component.literal(I18n.get("tooltip.waa.final_chaotic_matter_sword.damage")));
     break;
    }
   }

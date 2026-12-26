@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CSC",
+    "SHS",
+    "CSC"
+  ],
+  "key": {
+    "C": {
+      "item": "waa:chaotic_ingot"
+    },
+    "S": {
+      "item": "minecraft:nether_star"
+    },
+    "H": {
+      "item": "waa:black_dragon_heart"
+    }
+  },
+  "result": {
+    "item": "waa:nakroth_summoner",
+    "count": 1
+  }
+}

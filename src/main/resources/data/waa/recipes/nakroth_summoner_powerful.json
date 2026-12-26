@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CHC",
+    "HNH",
+    "CHC"
+  ],
+  "key": {
+    "C": {
+      "item": "waa:final_chaotic_matter_ingot"
+    },
+    "N": {
+      "item": "waa:nakroth_summoner"
+    },
+    "H": {
+      "item": "waa:black_dragon_heart"
+    }
+  },
+  "result": {
+    "item": "waa:nakroth_summoner_powerful",
+    "count": 1
+  }
+}

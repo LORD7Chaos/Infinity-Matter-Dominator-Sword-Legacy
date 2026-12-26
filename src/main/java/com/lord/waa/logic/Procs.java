@@ -31,7 +31,7 @@ public final class Procs {
  public static void potionStart(String id, LivingEntity e) { potion(id, e, true); }
  public static void potionTick(String id, LivingEntity e) { potion(id, e, false); }
  private static void potion(String id, LivingEntity e, boolean start) {
-  if (e.level().isClientSide()) return;
+  if (e.level().isClientSide() || e.getHealth() <= 0.0F) return;
   if (e instanceof Player player && HeldWeaponEffects.isTransitioning(player)) return;
   switch (id) {
    case "chaotic_wither": e.hurt(e.damageSources().fellOutOfWorld(), start ? 1000.0F : 100.0F); break;
@@ -47,6 +47,7 @@ public final class Procs {
  }
 
  public static void infinityBodyTick(LivingEntity e) {
+  if (e.getHealth() <= 0.0F) return;
   if (e instanceof Player) GodAttributes.apply((Player) e, false);
   e.setHealth(1000.0F);
  }

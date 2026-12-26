@@ -11,6 +11,9 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
+import com.lord.waa.registry.ModItems;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
@@ -85,9 +88,17 @@ public final class EntityChaoticDragon extends EnderDragon {
 
     @Override
     public void remove(Entity.RemovalReason reason) {
+        if (reason == Entity.RemovalReason.KILLED && !this.level().isClientSide() && !this.isRemoved()) this.dropHeart();
         this.bossInfo.setVisible(false);
         this.bossInfo.removeAllPlayers();
         super.remove(reason);
+    }
+
+    private void dropHeart() {
+        ItemEntity heart = this.spawnAtLocation(new ItemStack(ModItems.get("black_dragon_heart")), 1.0F);
+        if (heart == null) return;
+        heart.setUnlimitedLifetime();
+        heart.setInvulnerable(true);
     }
 
     @Override

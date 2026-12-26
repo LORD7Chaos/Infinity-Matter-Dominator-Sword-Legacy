@@ -87,6 +87,7 @@ public final class ItemHooks {
  }
 
  public static void tick(String id, ItemStack stack, Level w, LivingEntity e, boolean selected) {
+  if (e.getHealth() <= 0.0F) return;
   if (id.startsWith("get") || id.equals("gcwi") || id.equals("gimbs") || id.equals("gtwoeg") || id.equals("gtwoeig") || id.equals("gtwofe") || id.equals("geifudaedsi") || id.equals("right_click_me")) {
    if (e instanceof Player) Vouchers.tick(id, stack, (Player) e);
    return;

@@ -71,6 +71,15 @@ public final class ModItems {
   reg("finallium_leggings", () -> new ArmorItem(FINALLIUM_ARMOR, ArmorItem.Type.LEGGINGS, p()));
   reg("finallium_boots", () -> new ArmorItem(FINALLIUM_ARMOR, ArmorItem.Type.BOOTS, p()));
 
+  reg("nakroth_summoner", () -> new com.lord.waa.item.NakrothSummoner(false));
+  reg("nakroth_summoner_powerful", () -> new com.lord.waa.item.NakrothSummoner(true));
+  reg("black_dragon_heart", () -> new Item(p()));
+  TAB_OF.put("nakroth_summoner", 3);
+  TAB_OF.put("nakroth_summoner_powerful", 3);
+  TAB_OF.put("black_dragon_heart", 3);
+  reg("nakroth_blade", () -> new Item(p()));
+  reg("nakroth_orb", () -> new Item(p()));
+
   if (ModList.get().isLoaded("mysticalagriculture")) {
    for (String c : ModBlocks.CROPS) {
     reg(c + "_essence", () -> new Item(p()));
